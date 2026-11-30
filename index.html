@@ -355,7 +355,9 @@ details.faq p{padding:0 16px 14px;color:var(--muted)}
 </div>
 <nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
 <div id="fxLayer" aria-hidden="true"></div>
-<script>/*!
+<script>
+try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
+/*!
  * GSAP 3.15.1
  * https://gsap.com
  * 
@@ -1449,6 +1451,7 @@ const FX = (() => {
   const st = () => Store.get().settings;
   function ctx() {
     if (!st().sound) return null;
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'ambient') navigator.audioSession.type = 'ambient'; } catch (e) {}
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; }
   }
   function tone(freq, dur, type = 'sine', vol = .12, when = 0, slide = 0) {
