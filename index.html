@@ -160,7 +160,30 @@ button{cursor:pointer;border:0;background:none;padding:0}
 
 /* Training */
 .wcard{border-radius:var(--r-card);padding:16px;position:relative;overflow:hidden}
-.wcard.peach{background:var(--peach-soft)}.wcard.mint{background:var(--mint-soft)}.wcard.lav{background:var(--accent-soft)}
+.wcard.peach{background:var(--peach-soft)}.wcard.mint{background:var(--mint-soft)}.wcard.lav{background:var(--accent-soft)}.wcard.sky{background:var(--sky-soft)}
+.picon{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.7);display:grid;place-items:center;flex:none;color:#4F3F86}
+.exsearch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:0 12px;box-shadow:0 1px 0 var(--line)}
+.exsearch input{border:0;background:transparent;box-shadow:none;padding:12px 0;flex:1;font-size:16px;min-width:0}
+.exsearch .exs-ic{color:var(--muted);display:grid}
+.extile{position:relative}
+.extile.on{box-shadow:inset 0 0 0 2.5px var(--btn)}
+.extile .pickmark{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--btn);box-shadow:0 1px 3px rgba(66,55,72,.18)}
+.extile.on .pickmark{background:var(--btn);color:#fff}
+.extile .infob{position:absolute;top:12px;left:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--muted)}
+.stickyfoot{position:sticky;bottom:0;padding:12px 0 calc(6px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,243,236,0),var(--bg) 30%);margin-top:8px;z-index:2}
+.iconpick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.iconpick button{aspect-ratio:1;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.iconpick button.on{background:var(--btn);color:#fff}
+.colpick{width:40px;height:40px;border-radius:50%;box-shadow:0 1px 0 var(--line)}
+.colpick.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--btn)}
+.planlist .listrow{gap:8px;padding:8px 6px}
+svg.fig.mini{width:58px;height:46px;flex:none;background:#FBF7FA;border-radius:10px}
+.step.small{display:flex;align-items:center;gap:2px}.step.small button{width:30px;height:30px}.step.small .num{min-width:16px;text-align:center;font-weight:800}
+.planlist .col{display:flex;flex-direction:column}.planlist .col .iconbtn{width:30px;height:24px}.planlist .col [data-up] svg{transform:rotate(90deg)}.planlist .col [data-dn] svg{transform:rotate(90deg)}
+.iconbtn.sm{width:34px;height:34px}.iconbtn[disabled]{opacity:.3}
+.chips .chip{flex:none}
+.wline{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);padding:6px 16px 0}
+.wline .wd{color:#C7D9E6;display:grid}.wline .wd.on{color:var(--drop)}.wline.ok{color:#2F6148}
 .wcard .exl{margin:10px 0 14px;padding:0;list-style:none;font-size:14px}
 .wcard .exl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(66,55,72,.12)}
 .wcard .exl li:last-child{border:0}
@@ -269,7 +292,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 /* Fortschritt */
 .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px}
 .heat i{aspect-ratio:1;border-radius:4px;background:#F1E8EE}
-.heat i.LA{background:var(--peach)}.heat i.LB{background:var(--mint)}.heat i.AR{background:#B9A3D6}.heat i.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.heat i.LA,.heat i.c-peach{background:var(--peach)}.heat i.LB,.heat i.c-mint{background:var(--mint)}.heat i.AR,.heat i.c-lav{background:#B9A3D6}.heat i.c-sky{background:#9DC4E3}.heat i.today{box-shadow:inset 0 0 0 2px var(--ink)}
 .heat i.fut{background:transparent}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -1012,6 +1035,281 @@ const DATA = (() => {
       alt: ['Kurzhantel Flys', 'Kabel Crossover']
     }
   };
+  /* Neue Übungen (Version 2). cat: po, core, ruecken, brust, arme, cardio. gear: none, band, db, kb, bar, machine, cable, bench, box */
+  Object.assign(EX, {
+    glutebridge: { name: 'Glute Bridge', cat: 'po', group: 'legs', sets: 3, reps: 15, weight: null, bw: true, inc: 0, rest: 60, equip: 'Matte, optional Gewicht auf der Hüfte', gear: ['none'],
+      prim: ['glutes'], sec: ['hams', 'lowback'],
+      steps: ['Leg dich auf den Rücken, Füße hüftbreit aufgestellt, nah am Po.', 'Arme liegen neben dem Körper, Handflächen nach unten.', 'Drück dich über die Fersen hoch, bis Knie, Hüfte und Schultern eine Linie bilden.', 'Oben eine Sekunde den Po fest anspannen.', 'Langsam Wirbel für Wirbel wieder ablegen.'],
+      breath: 'Ausatmen beim Hochdrücken, einatmen beim Ablegen.', mistakes: ['Hohlkreuz statt Po anspannen', 'Füße zu weit weg', 'Knie fallen nach innen'],
+      cue: 'Fersen in den Boden, Po hoch.', yt: 'Glute Bridge richtige Ausführung', alt: ['Hip Thrusts', 'Einbeinige Glute Bridge'] },
+    singlebridge: { name: 'Einbeinige Glute Bridge', cat: 'po', group: 'legs', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 60, equip: 'Matte', gear: ['none'],
+      prim: ['glutes'], sec: ['hams', 'glutemed'],
+      steps: ['Rückenlage, ein Fuß aufgestellt, das andere Bein gestreckt in die Luft.', 'Drück dich über die Ferse des Standbeins hoch.', 'Die Hüfte bleibt gerade, keine Seite sackt ab.', 'Oben kurz halten, langsam absenken. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen nach oben.', mistakes: ['Becken kippt zur Seite', 'Drücken über die Zehen statt über die Ferse'],
+      cue: 'Becken bleibt waagerecht.', yt: 'Single Leg Glute Bridge Ausführung', alt: ['Glute Bridge', 'Hip Thrust einbeinig'] },
+    goodmorning: { name: 'Good Mornings', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 10, inc: 2.5, rest: 75, equip: 'Langhantel oder Stab', gear: ['bar'],
+      prim: ['hams', 'glutes'], sec: ['lowback'],
+      steps: ['Stange hinter dem Nacken auf den oberen Rücken legen, hüftbreit stehen.', 'Knie leicht beugen und so lassen.', 'Hüfte weit nach hinten schieben, Oberkörper kippt mit geradem Rücken nach vorne.', 'Wenn du die Beinrückseite deutlich spürst, über den Po wieder aufrichten.'],
+      breath: 'Einatmen beim Vorbeugen, ausatmen beim Aufrichten.', mistakes: ['Runder Rücken', 'Zu schweres Gewicht', 'Knie werden immer gerader gedrückt'],
+      cue: 'Hüfte nach hinten, Rücken lang.', yt: 'Good Morning Langhantel Ausführung', alt: ['Rumänisches Kreuzheben'] },
+    goblet: { name: 'Goblet Squats', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 10, inc: 2, rest: 90, equip: 'Kurzhantel oder Kettlebell', gear: ['kb', 'db'],
+      prim: ['quads', 'glutes'], sec: ['adductors', 'abs'],
+      steps: ['Halt das Gewicht senkrecht vor der Brust, Ellbogen zeigen nach unten.', 'Stell dich etwas breiter als hüftbreit, Fußspitzen leicht nach außen.', 'Setz dich zwischen die Fersen nach unten, Brust bleibt aufrecht.', 'So tief wie es mit geradem Rücken geht, dann über die ganze Fußsohle hochdrücken.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Fersen heben ab', 'Knie fallen nach innen', 'Oberkörper kippt weit nach vorne'],
+      cue: 'Ellbogen zwischen die Knie.', yt: 'Goblet Squat richtige Ausführung', alt: ['Kniebeugen', 'Sumo Squats'] },
+    squat: { name: 'Kniebeugen', cat: 'po', group: 'legs', sets: 3, reps: 15, weight: null, bw: true, inc: 0, rest: 60, equip: 'Ohne Geräte', gear: ['none'],
+      prim: ['quads', 'glutes'], sec: ['hams', 'abs'],
+      steps: ['Hüftbreit stehen, Fußspitzen leicht nach außen.', 'Arme beim Runtergehen nach vorne strecken, das hilft beim Gleichgewicht.', 'Hüfte nach hinten unten, Knie folgen den Fußspitzen.', 'Bis die Oberschenkel etwa waagerecht sind, dann kräftig hochdrücken.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Knie nach innen', 'Fersen heben ab', 'Rundrücken unten'],
+      cue: 'Setz dich auf einen unsichtbaren Stuhl.', yt: 'Kniebeuge richtige Ausführung Anfänger', alt: ['Goblet Squats', 'Wandsitzen'] },
+    rdl: { name: 'Rumänisches Kreuzheben', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 8, inc: 2, rest: 90, equip: 'Zwei Kurzhanteln', gear: ['db'],
+      prim: ['hams', 'glutes'], sec: ['lowback'],
+      steps: ['Hüftbreit stehen, Kurzhanteln vor den Oberschenkeln.', 'Knie leicht beugen und so halten.', 'Hüfte nach hinten schieben, die Hanteln gleiten nah an den Beinen nach unten.', 'Etwa bis unter die Knie oder bis der Rücken nicht mehr gerade bleibt.', 'Über den Po wieder aufrichten, oben die Hüfte ganz strecken.'],
+      breath: 'Einatmen nach unten, ausatmen beim Aufrichten.', mistakes: ['Runder Rücken', 'Hanteln weit weg vom Körper', 'Kniebeuge statt Hüftbewegung'],
+      cue: 'Po nach hinten, als würdest du eine Tür zuschieben.', yt: 'Romanian Deadlift Kurzhantel Frauen', alt: ['Einbeiniges Kreuzheben', 'Good Mornings'] },
+    sldl: { name: 'Einbeiniges Kreuzheben', cat: 'po', group: 'legs', sets: 3, reps: 8, perSide: true, weight: 6, inc: 2, rest: 75, equip: 'Kurzhantel', gear: ['db'],
+      prim: ['hams', 'glutes'], sec: ['glutemed', 'lowback'],
+      steps: ['Auf einem Bein stehen, Knie leicht gebeugt, Hantel in der Hand.', 'Oberkörper nach vorne kippen, das freie Bein geht gestreckt nach hinten.', 'Oberkörper und hinteres Bein bilden eine Linie.', 'Über den Po des Standbeins wieder aufrichten.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Hüfte dreht auf', 'Standbein ganz durchgestreckt', 'Zu schnell, Gleichgewicht geht verloren'],
+      cue: 'Wie eine Wippe, Brust und Ferse gleichzeitig.', yt: 'Single Leg Romanian Deadlift Ausführung', alt: ['Rumänisches Kreuzheben'] },
+    revlunge: { name: 'Ausfallschritte rückwärts', cat: 'po', group: 'legs', sets: 3, reps: 10, perSide: true, weight: 6, inc: 2, rest: 75, equip: 'Kurzhanteln optional', gear: ['db', 'none'],
+      prim: ['glutes', 'quads'], sec: ['hams', 'adductors'],
+      steps: ['Aufrecht stehen, Hanteln seitlich in den Händen.', 'Mach einen großen Schritt nach hinten.', 'Senk dich ab, bis beide Knie etwa im rechten Winkel sind.', 'Über die vordere Ferse zurück in den Stand drücken.'],
+      breath: 'Einatmen beim Absenken, ausatmen beim Hochdrücken.', mistakes: ['Schritt zu kurz', 'Vorderes Knie kippt nach innen', 'Oberkörper fällt nach vorne'],
+      cue: 'Gewicht auf der vorderen Ferse.', yt: 'Reverse Lunge richtige Ausführung', alt: ['Russian Split Squats', 'Step-ups'] },
+    curtsy: { name: 'Curtsy Lunges', sub: 'Knicks-Ausfallschritt', cat: 'po', group: 'legs', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 60, equip: 'Ohne Geräte, optional Kurzhanteln', gear: ['none'],
+      prim: ['glutemed', 'glutes'], sec: ['quads', 'adductors'],
+      steps: ['Hüftbreit stehen, Hände vor der Brust.', 'Ein Bein schräg hinter das andere setzen, wie bei einem Knicks.', 'Senk dich ab, das vordere Knie bleibt über dem Fuß.', 'Zurück in den Stand drücken. Erst eine Seite, dann wechseln.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Vorderes Knie kippt nach innen', 'Hüfte dreht stark mit'],
+      cue: 'Hüfte bleibt nach vorne gerichtet.', yt: 'Curtsy Lunge Ausführung', alt: ['Ausfallschritte rückwärts'] },
+    stepup: { name: 'Step-ups', cat: 'po', group: 'legs', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 60, equip: 'Stabile Box oder Bank', gear: ['box', 'bench'],
+      prim: ['glutes', 'quads'], sec: ['hams'],
+      steps: ['Stell einen Fuß komplett auf die Box.', 'Drück dich über die Ferse des oberen Beins hoch, bis du ganz stehst.', 'Das hintere Bein nur mitnehmen, nicht abdrücken.', 'Langsam wieder runter. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen beim Hochsteigen.', mistakes: ['Abdrücken mit dem unteren Bein', 'Box zu hoch', 'Knie kippt nach innen'],
+      cue: 'Das obere Bein macht die Arbeit.', yt: 'Step up Glute Ausführung', alt: ['Ausfallschritte rückwärts'] },
+    sidelunge: { name: 'Seitliche Ausfallschritte', cat: 'po', group: 'legs', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 60, equip: 'Ohne Geräte', gear: ['none'],
+      prim: ['adductors', 'glutes'], sec: ['quads', 'glutemed'],
+      steps: ['Breit stehen, Fußspitzen nach vorne.', 'Schieb die Hüfte zu einer Seite nach hinten und beug dieses Knie.', 'Das andere Bein bleibt gestreckt, beide Füße bleiben am Boden.', 'Zurück zur Mitte drücken und Seite wechseln.'],
+      breath: 'Einatmen in die Beugung, ausatmen zurück.', mistakes: ['Ferse hebt ab', 'Rücken wird rund'],
+      cue: 'Po nach hinten, Brust bleibt offen.', yt: 'Side Lunge richtige Ausführung', alt: ['Sumo Squats'] },
+    donkey: { name: 'Donkey Kicks', cat: 'po', group: 'legs', sets: 3, reps: 15, perSide: true, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte, optional Band', gear: ['none', 'band'],
+      prim: ['glutes'], sec: ['hams'],
+      steps: ['Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte.', 'Ein Knie bleibt im rechten Winkel gebeugt.', 'Drück die Fußsohle Richtung Decke, bis der Oberschenkel waagerecht ist.', 'Langsam zurück. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen nach oben.', mistakes: ['Hohlkreuz', 'Schwung holen', 'Hüfte dreht auf'],
+      cue: 'Fußsohle stempelt an die Decke.', yt: 'Donkey Kicks richtige Ausführung', alt: ['Cable Kickbacks'] },
+    clamshell: { name: 'Clamshells', cat: 'po', group: 'legs', sets: 3, reps: 15, perSide: true, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte, Miniband', gear: ['band', 'none'],
+      prim: ['glutemed'], sec: ['glutes'],
+      steps: ['Seitlich hinlegen, Knie angewinkelt, Füße übereinander.', 'Optional ein Miniband über die Knie.', 'Füße bleiben zusammen, das obere Knie öffnet sich wie eine Muschel.', 'Kurz halten, langsam schließen. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen beim Öffnen.', mistakes: ['Becken kippt nach hinten', 'Zu schnell'],
+      cue: 'Becken bleibt still.', yt: 'Clamshell Übung Ausführung', alt: ['Hip Abductor (Maschine)', 'Seitliches Beinheben'] },
+    sidelegraise: { name: 'Seitliches Beinheben', cat: 'po', group: 'legs', sets: 3, reps: 15, perSide: true, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none', 'band'],
+      prim: ['glutemed'], sec: ['glutes'],
+      steps: ['Seitlich hinlegen, unteres Bein leicht gebeugt.', 'Das obere Bein gestreckt, Fußspitze zeigt nach vorne.', 'Heb das Bein schräg nach hinten oben, ohne das Becken zu drehen.', 'Langsam absenken. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen beim Heben.', mistakes: ['Fußspitze zeigt nach oben', 'Zu hoch heben, Becken kippt'],
+      cue: 'Ferse führt, nicht die Zehen.', yt: 'Side Lying Leg Raise Glute Medius', alt: ['Clamshells'] },
+    legpress: { name: 'Beinpresse', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 40, inc: 5, rest: 90, equip: 'Beinpresse', gear: ['machine'],
+      prim: ['quads', 'glutes'], sec: ['hams', 'adductors'],
+      steps: ['Rücken ganz an die Lehne, Füße hüftbreit mittig auf der Platte.', 'Füße höher auf der Platte trainiert mehr Po.', 'Platte lösen und kontrolliert ablassen, bis die Knie etwa im rechten Winkel sind.', 'Über die ganze Fußsohle wegdrücken, Knie oben nicht ganz durchstrecken.'],
+      breath: 'Einatmen beim Ablassen, ausatmen beim Drücken.', mistakes: ['Po hebt von der Lehne ab', 'Knie oben durchgedrückt', 'Knie fallen nach innen'],
+      cue: 'Rücken klebt an der Lehne.', yt: 'Beinpresse richtige Ausführung Frauen Po', alt: ['Goblet Squats'] },
+    legcurl: { name: 'Beinbeuger', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 15, inc: 2.5, rest: 75, equip: 'Beinbeugermaschine', gear: ['machine'],
+      prim: ['hams'], sec: ['calves'],
+      steps: ['Bauchlage, das Polster liegt knapp über den Fersen.', 'Halt dich an den Griffen fest, Hüfte bleibt auf dem Polster.', 'Zieh die Fersen Richtung Po.', 'Langsam wieder strecken, ohne das Gewicht abzulegen.'],
+      breath: 'Ausatmen beim Beugen.', mistakes: ['Hüfte hebt ab', 'Mit Schwung arbeiten'],
+      cue: 'Langsam zurück zählt doppelt.', yt: 'Beinbeuger liegend Ausführung', alt: ['Rumänisches Kreuzheben'] },
+    legext: { name: 'Beinstrecker', cat: 'po', group: 'legs', sets: 3, reps: 12, weight: 15, inc: 2.5, rest: 60, equip: 'Beinstreckermaschine', gear: ['machine'],
+      prim: ['quads'], sec: [],
+      steps: ['Setz dich so hin, dass die Knie auf Höhe der Drehachse sind.', 'Das Polster liegt vorne über den Knöcheln.', 'Streck die Beine, bis sie fast gerade sind, oben kurz halten.', 'Langsam wieder beugen.'],
+      breath: 'Ausatmen beim Strecken.', mistakes: ['Schwung', 'Po rutscht vom Sitz'],
+      cue: 'Oben eine Sekunde drücken.', yt: 'Beinstrecker Maschine Ausführung', alt: ['Kniebeugen'] },
+    adductor: { name: 'Adduktorenmaschine', cat: 'po', group: 'legs', sets: 2, reps: 12, weight: 20, inc: 2.5, rest: 60, equip: 'Adduktorenmaschine', gear: ['machine'],
+      prim: ['adductors'], sec: [],
+      steps: ['Polster innen an die Knie, Beine geöffnet.', 'Rücken an die Lehne, Griffe festhalten.', 'Beine kontrolliert zusammendrücken und kurz halten.', 'Langsam öffnen, ohne die Gewichte aufzusetzen.'],
+      breath: 'Ausatmen beim Schließen.', mistakes: ['Zu weit öffnen', 'Gewichte knallen'],
+      cue: 'Langsam auf, fest zu.', yt: 'Adductor Machine Ausführung', alt: ['Seitliche Ausfallschritte'] },
+    calfraise: { name: 'Wadenheben', cat: 'po', group: 'legs', sets: 3, reps: 15, weight: null, bw: true, inc: 0, rest: 45, equip: 'Stufe, Halt an der Wand', gear: ['none'],
+      prim: ['calves'], sec: [],
+      steps: ['Mit den Fußballen auf eine Stufe, Fersen hängen frei.', 'Halt dich leicht fest.', 'Drück dich ganz hoch auf die Zehen, kurz halten.', 'Langsam tief unter die Stufe absenken.'],
+      breath: 'Ausatmen nach oben.', mistakes: ['Nur halbe Bewegung', 'Federn statt kontrolliert'],
+      cue: 'Ganz hoch, ganz tief.', yt: 'Wadenheben Stufe Ausführung', alt: [] },
+    bandwalk: { name: 'Seitliches Gehen mit Band', sub: 'Lateral Band Walk', cat: 'po', group: 'legs', sets: 3, reps: 12, perSide: true, weight: null, free: true, inc: 0, rest: 45, equip: 'Miniband', gear: ['band'],
+      prim: ['glutemed'], sec: ['glutes'],
+      steps: ['Miniband um die Knöchel oder über die Knie.', 'Leicht in die Knie gehen, Po nach hinten.', 'Mach kleine Schritte zur Seite, das Band bleibt immer gespannt.', 'Gleich viele Schritte zurück.'],
+      breath: 'Gleichmäßig weiteratmen.', mistakes: ['Füße kommen ganz zusammen', 'Oberkörper schaukelt'],
+      cue: 'Spannung im Band halten.', yt: 'Lateral Band Walk Ausführung', alt: ['Übungen mit Widerstandsband'] },
+    wallsit: { name: 'Wandsitzen', cat: 'po', group: 'legs', time: 40, sets: 3, reps: 40, weight: null, bw: true, inc: 0, rest: 60, equip: 'Wand', gear: ['none'],
+      prim: ['quads'], sec: ['glutes'],
+      steps: ['Rücken an die Wand lehnen.', 'Runterrutschen, bis die Knie im rechten Winkel sind.', 'Knie über den Knöcheln, Rücken ganz an der Wand.', 'Position halten und ruhig atmen.'],
+      breath: 'Ruhig weiteratmen.', mistakes: ['Knie weit vor den Zehen', 'Hände drücken auf die Oberschenkel'],
+      cue: 'Ruhig bleiben, die Zeit läuft für dich.', yt: 'Wall Sit Ausführung', alt: ['Kniebeugen'] },
+    sumodl: { name: 'Sumo-Kreuzheben', cat: 'po', group: 'legs', sets: 3, reps: 10, weight: 12, inc: 2, rest: 90, equip: 'Kettlebell oder Kurzhantel', gear: ['kb', 'db'],
+      prim: ['glutes', 'adductors'], sec: ['hams', 'quads', 'lowback'],
+      steps: ['Sehr breit stehen, Fußspitzen nach außen, Gewicht zwischen den Füßen.', 'Hüfte nach hinten unten, Rücken gerade, greif das Gewicht.', 'Über die Fersen aufrichten, oben den Po anspannen.', 'Kontrolliert mit geradem Rücken wieder absetzen.'],
+      breath: 'Ausatmen beim Aufrichten.', mistakes: ['Rundrücken', 'Knie nach innen'],
+      cue: 'Boden wegdrücken.', yt: 'Sumo Deadlift Kettlebell Ausführung', alt: ['Sumo Squats'] },
+    kbswing: { name: 'Kettlebell Swings', cat: 'po', group: 'legs', sets: 3, reps: 15, weight: 8, inc: 2, rest: 75, equip: 'Kettlebell', gear: ['kb'],
+      prim: ['glutes', 'hams'], sec: ['lowback', 'abs'],
+      steps: ['Etwas breiter als hüftbreit stehen, Kettlebell mit beiden Händen.', 'Schwung zwischen den Beinen nach hinten, Hüfte geht weit nach hinten.', 'Hüfte explosiv nach vorne strecken, die Arme fliegen nur mit bis Brusthöhe.', 'Oben Po und Bauch fest, dann wieder zurückschwingen lassen.'],
+      breath: 'Kurz und kräftig ausatmen beim Hochschwingen.', mistakes: ['Aus den Armen heben', 'Kniebeuge statt Hüftschwung', 'Rücken rund'],
+      cue: 'Die Hüfte schießt, die Arme sind nur Seile.', yt: 'Kettlebell Swing Anfänger Ausführung', alt: ['Rumänisches Kreuzheben'] },
+    pullthrough: { name: 'Cable Pull-Through', cat: 'po', group: 'legs', sets: 3, reps: 12, weight: 10, inc: 2.5, rest: 75, equip: 'Kabelzug mit Seil', gear: ['cable'],
+      prim: ['glutes', 'hams'], sec: ['lowback'],
+      steps: ['Seil am unteren Kabelzug, mit dem Rücken zur Maschine.', 'Seil zwischen den Beinen greifen, ein paar Schritte nach vorne.', 'Hüfte nach hinten, das Seil zieht zwischen die Beine.', 'Über den Po aufrichten und oben fest anspannen.'],
+      breath: 'Ausatmen beim Aufrichten.', mistakes: ['Aus den Armen ziehen', 'Hohlkreuz oben'],
+      cue: 'Hüfte vor, Po zusammen.', yt: 'Cable Pull Through Glutes Ausführung', alt: ['Kettlebell Swings', 'Hip Thrusts'] },
+
+    plank: { name: 'Unterarmstütz', sub: 'Plank', cat: 'core', group: 'core', time: 30, sets: 3, reps: 30, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: ['obliques', 'frontdelt', 'glutes'],
+      steps: ['Unterarme parallel, Ellbogen unter den Schultern.', 'Beine gestreckt, auf den Zehen.', 'Körper bildet eine gerade Linie von Kopf bis Ferse.', 'Po und Bauch fest, halten.'],
+      breath: 'Ruhig weiteratmen.', mistakes: ['Po hängt durch', 'Po zu hoch', 'Kopf hängt'],
+      cue: 'Bauchnabel zur Wirbelsäule.', yt: 'Plank richtige Ausführung', alt: ['Unterarmstütz auf den Knien'] },
+    sideplank: { name: 'Seitstütz', cat: 'core', group: 'core', time: 25, sets: 2, reps: 25, perSide: true, weight: null, bw: true, inc: 0, rest: 30, equip: 'Matte', gear: ['none'],
+      prim: ['obliques'], sec: ['glutemed', 'abs'],
+      steps: ['Seitlich auf den Unterarm, Ellbogen unter der Schulter.', 'Beine gestreckt übereinander, oder das untere Knie abgelegt.', 'Hüfte hoch, bis der Körper eine Linie bildet.', 'Halten, dann Seite wechseln.'],
+      breath: 'Ruhig weiteratmen.', mistakes: ['Hüfte sackt ab', 'Schulter rutscht zum Ohr'],
+      cue: 'Hüfte zur Decke.', yt: 'Side Plank Ausführung', alt: ['Unterarmstütz'] },
+    crunch: { name: 'Crunches', cat: 'core', group: 'core', sets: 3, reps: 15, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: ['obliques'],
+      steps: ['Rückenlage, Füße aufgestellt, Hände locker an den Schläfen.', 'Roll die Schultern vom Boden, der untere Rücken bleibt liegen.', 'Oben kurz halten.', 'Langsam ablegen.'],
+      breath: 'Ausatmen beim Hochrollen.', mistakes: ['Am Kopf ziehen', 'Ganz hochsetzen'],
+      cue: 'Rippen zum Becken.', yt: 'Crunches richtige Ausführung', alt: ['Sit-ups'] },
+    revcrunch: { name: 'Reverse Crunches', cat: 'core', group: 'core', sets: 3, reps: 12, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: ['hipflex'],
+      steps: ['Rückenlage, Arme neben dem Körper, Knie über der Hüfte angewinkelt.', 'Zieh die Knie zur Brust und roll das Becken leicht vom Boden.', 'Langsam wieder zurück, ohne Schwung.'],
+      breath: 'Ausatmen beim Einrollen.', mistakes: ['Schwung aus den Beinen', 'Zu schnell ablegen'],
+      cue: 'Becken einrollen, nicht Beine werfen.', yt: 'Reverse Crunch Ausführung', alt: ['Leg Raises'] },
+    mountainclimber: { name: 'Mountain Climbers', cat: 'core', group: 'core', time: 30, sets: 3, reps: 30, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs', 'hipflex'], sec: ['frontdelt', 'quads'],
+      steps: ['Hoher Stütz, Hände unter den Schultern.', 'Zieh abwechselnd ein Knie Richtung Brust.', 'Hüfte bleibt tief und ruhig.', 'Erst langsam und sauber, dann schneller.'],
+      breath: 'Gleichmäßig atmen.', mistakes: ['Po geht hoch', 'Schultern weit hinter den Händen'],
+      cue: 'Schnelle Füße, ruhige Hüfte.', yt: 'Mountain Climbers richtige Ausführung', alt: ['Unterarmstütz'] },
+    birddog: { name: 'Bird Dog', cat: 'core', group: 'core', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 30, equip: 'Matte', gear: ['none'],
+      prim: ['lowback', 'glutes'], sec: ['abs'],
+      steps: ['Vierfüßlerstand, Rücken gerade.', 'Streck gleichzeitig einen Arm nach vorne und das gegenüberliegende Bein nach hinten.', 'Kurz halten, ohne dass die Hüfte kippt.', 'Zurück und Seite wechseln.'],
+      breath: 'Ausatmen beim Strecken.', mistakes: ['Hohlkreuz', 'Hüfte dreht auf'],
+      cue: 'Ein Glas Wasser auf dem Rücken balancieren.', yt: 'Bird Dog Übung Ausführung', alt: ['Dead Bug'] },
+    hollowhold: { name: 'Hollow Hold', cat: 'core', group: 'core', time: 25, sets: 3, reps: 25, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: ['hipflex'],
+      steps: ['Rückenlage, unterer Rücken fest am Boden.', 'Schultern und Beine leicht anheben, Arme lang nach hinten.', 'Wie eine flache Banane halten.', 'Zu schwer? Knie anwinkeln oder Arme nach vorne.'],
+      breath: 'Ruhig weiteratmen.', mistakes: ['Unterer Rücken hebt ab', 'Luft anhalten'],
+      cue: 'Rücken bleibt am Boden.', yt: 'Hollow Body Hold Anfänger', alt: ['Sit-up-Position halten'] },
+    flutter: { name: 'Flutter Kicks', cat: 'core', group: 'core', time: 30, sets: 3, reps: 30, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs', 'hipflex'], sec: [],
+      steps: ['Rückenlage, Hände unter dem Becken.', 'Beine gestreckt knapp über den Boden heben.', 'Abwechselnd kleine, schnelle Bewegungen auf und ab.', 'Unterer Rücken bleibt am Boden.'],
+      breath: 'Gleichmäßig atmen.', mistakes: ['Hohlkreuz', 'Beine zu tief'],
+      cue: 'Klein und kontrolliert.', yt: 'Flutter Kicks Ausführung', alt: ['Single Leg Raises'] },
+    toetouch: { name: 'Toe Touches', cat: 'core', group: 'core', sets: 3, reps: 15, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: [],
+      steps: ['Rückenlage, Beine senkrecht nach oben.', 'Arme Richtung Decke strecken.', 'Roll die Schultern hoch und greif Richtung Zehen.', 'Langsam ablegen.'],
+      breath: 'Ausatmen beim Hochgreifen.', mistakes: ['Schwung aus dem Nacken', 'Beine kippen nach vorne'],
+      cue: 'Brust zu den Zehen.', yt: 'Toe Touch Crunch Ausführung', alt: ['Crunches'] },
+    shouldertap: { name: 'Plank Shoulder Taps', cat: 'core', group: 'core', sets: 3, reps: 10, perSide: true, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['abs', 'obliques'], sec: ['frontdelt'],
+      steps: ['Hoher Stütz, Füße etwas breiter für mehr Stabilität.', 'Tipp mit einer Hand die gegenüberliegende Schulter an.', 'Hüfte bleibt ruhig, kein Schaukeln.', 'Abwechselnd die Seiten.'],
+      breath: 'Gleichmäßig atmen.', mistakes: ['Hüfte schaukelt', 'Po geht hoch'],
+      cue: 'Langsam, die Hüfte schläft.', yt: 'Plank Shoulder Tap Ausführung', alt: ['Unterarmstütz'] },
+    vups: { name: 'V-Ups', cat: 'core', group: 'core', sets: 3, reps: 10, weight: null, bw: true, inc: 0, rest: 60, equip: 'Matte', gear: ['none'],
+      prim: ['abs'], sec: ['hipflex'],
+      steps: ['Rückenlage, Arme gestreckt hinter dem Kopf.', 'Gleichzeitig Oberkörper und gestreckte Beine heben.', 'Mit den Händen Richtung Schienbeine greifen.', 'Kontrolliert ablegen.'],
+      breath: 'Ausatmen nach oben.', mistakes: ['Schwung', 'Rundrücken beim Ablegen'],
+      cue: 'Langsam auf, langsam ab.', yt: 'V Ups Anfänger Ausführung', alt: ['Toe Touches'] },
+    superman: { name: 'Superman', cat: 'core', group: 'core', sets: 3, reps: 12, weight: null, bw: true, inc: 0, rest: 45, equip: 'Matte', gear: ['none'],
+      prim: ['lowback', 'glutes'], sec: ['midback', 'hams'],
+      steps: ['Bauchlage, Arme nach vorne gestreckt.', 'Heb Arme, Brust und Beine gleichzeitig leicht an.', 'Blick zum Boden, Nacken lang.', 'Kurz halten, langsam ablegen.'],
+      breath: 'Ausatmen beim Anheben.', mistakes: ['Kopf in den Nacken', 'Zu hoch reißen'],
+      cue: 'Lang machen, nicht hoch.', yt: 'Superman Übung Rücken Ausführung', alt: ['Rückenstrecker'] },
+
+    dbrow: { name: 'Kurzhantelrudern einarmig', cat: 'ruecken', group: 'upper', sets: 3, reps: 10, perSide: true, weight: 8, inc: 2, rest: 60, equip: 'Kurzhantel, Bank', gear: ['db', 'bench'],
+      prim: ['lats', 'midback'], sec: ['biceps', 'reardelt'],
+      steps: ['Eine Hand auf die Bank, Rücken gerade und fast waagerecht.', 'Hantel hängt gestreckt unter der Schulter.', 'Zieh den Ellbogen nah am Körper nach hinten oben zur Hüfte.', 'Langsam ablassen. Erst eine Seite, dann wechseln.'],
+      breath: 'Ausatmen beim Ziehen.', mistakes: ['Oberkörper dreht auf', 'Ellbogen geht weit nach außen'],
+      cue: 'Ellbogen in die Hosentasche.', yt: 'Kurzhantelrudern einarmig Ausführung', alt: ['Kabelrudern'] },
+    bentrow: { name: 'Vorgebeugtes Rudern', cat: 'ruecken', group: 'upper', sets: 3, reps: 10, weight: 15, inc: 2.5, rest: 75, equip: 'Langhantel oder Kurzhanteln', gear: ['bar', 'db'],
+      prim: ['midback', 'lats'], sec: ['biceps', 'reardelt', 'lowback'],
+      steps: ['Hüftbreit stehen, Knie leicht gebeugt, Oberkörper nach vorne geneigt.', 'Stange schulterbreit greifen, Arme hängen.', 'Zieh die Stange zum Bauchnabel, Schulterblätter zusammen.', 'Kontrolliert ablassen.'],
+      breath: 'Ausatmen beim Ziehen.', mistakes: ['Oberkörper richtet sich auf', 'Runder Rücken'],
+      cue: 'Brust raus, Schulterblätter in die Hosentaschen.', yt: 'Langhantelrudern vorgebeugt Frauen', alt: ['Kabelrudern'] },
+    shoulderpress: { name: 'Schulterdrücken', cat: 'brust', group: 'upper', sets: 3, reps: 10, weight: 5, inc: 1, rest: 75, equip: 'Zwei Kurzhanteln', gear: ['db'],
+      prim: ['frontdelt', 'sidedelt'], sec: ['triceps'],
+      steps: ['Stehen oder sitzen, Hanteln auf Schulterhöhe, Handflächen nach vorne.', 'Bauch fest, kein Hohlkreuz.', 'Drück die Hanteln über den Kopf, bis die Arme fast gestreckt sind.', 'Langsam zurück auf Schulterhöhe.'],
+      breath: 'Ausatmen beim Drücken.', mistakes: ['Hohlkreuz', 'Ellbogen weit nach hinten'],
+      cue: 'Rippen runter, Hände hoch.', yt: 'Schulterdrücken Kurzhantel Ausführung', alt: ['Seitheben'] },
+    lateralraise: { name: 'Seitheben', cat: 'brust', group: 'upper', sets: 3, reps: 12, weight: 3, inc: 1, rest: 60, equip: 'Zwei Kurzhanteln', gear: ['db'],
+      prim: ['sidedelt'], sec: ['traps'],
+      steps: ['Aufrecht stehen, Hanteln neben dem Körper, Ellbogen leicht gebeugt.', 'Heb die Arme seitlich bis Schulterhöhe.', 'Die Ellbogen führen, die Hände folgen.', 'Langsam absenken.'],
+      breath: 'Ausatmen beim Heben.', mistakes: ['Schwung', 'Schultern ziehen hoch', 'Zu schwer'],
+      cue: 'Wasser aus zwei Kannen gießen.', yt: 'Seitheben Kurzhantel richtige Ausführung', alt: ['Schulterdrücken'] },
+    frontraise: { name: 'Frontheben', cat: 'brust', group: 'upper', sets: 3, reps: 12, weight: 3, inc: 1, rest: 60, equip: 'Kurzhanteln', gear: ['db'],
+      prim: ['frontdelt'], sec: ['sidedelt'],
+      steps: ['Aufrecht stehen, Hanteln vor den Oberschenkeln.', 'Heb die Arme mit leicht gebeugten Ellbogen nach vorne bis Schulterhöhe.', 'Langsam absenken, abwechselnd oder beidarmig.'],
+      breath: 'Ausatmen beim Heben.', mistakes: ['Schwung aus dem Rücken', 'Zu hoch'],
+      cue: 'Bis Schulterhöhe, nicht höher.', yt: 'Frontheben Kurzhantel Ausführung', alt: ['Schulterdrücken'] },
+    reversefly: { name: 'Reverse Butterfly', cat: 'ruecken', group: 'upper', sets: 3, reps: 12, weight: 10, inc: 1, rest: 60, equip: 'Butterflymaschine umgekehrt', gear: ['machine'],
+      prim: ['reardelt', 'midback'], sec: ['traps'],
+      steps: ['Mit der Brust an die Lehne setzen, Griffe auf Schulterhöhe.', 'Arme leicht gebeugt nach außen und hinten führen.', 'Schulterblätter zusammen, kurz halten.', 'Langsam zurück.'],
+      breath: 'Ausatmen beim Öffnen.', mistakes: ['Schultern ziehen hoch', 'Schwung'],
+      cue: 'Arme weit wie Flügel.', yt: 'Reverse Butterfly Maschine Ausführung', alt: ['Face Pulls'] },
+    curl: { name: 'Bizepscurls', cat: 'arme', group: 'upper', sets: 3, reps: 12, weight: 4, inc: 1, rest: 60, equip: 'Kurzhanteln', gear: ['db'],
+      prim: ['biceps'], sec: [],
+      steps: ['Aufrecht stehen, Hanteln neben dem Körper, Handflächen nach vorne.', 'Ellbogen bleiben am Körper.', 'Beug die Arme, bis die Hanteln auf Schulterhöhe sind.', 'Langsam ganz strecken.'],
+      breath: 'Ausatmen beim Beugen.', mistakes: ['Ellbogen wandern nach vorne', 'Schwung aus dem Rücken'],
+      cue: 'Ellbogen kleben an den Rippen.', yt: 'Bizepscurls Kurzhantel Ausführung', alt: [] },
+    tricepspush: { name: 'Trizepsdrücken am Kabel', cat: 'arme', group: 'upper', sets: 3, reps: 12, weight: 10, inc: 2.5, rest: 60, equip: 'Kabelzug mit Seil oder Stange', gear: ['cable'],
+      prim: ['triceps'], sec: [],
+      steps: ['Vor den oberen Kabelzug stellen, leicht nach vorne lehnen.', 'Ellbogen eng am Körper.', 'Drück den Griff nach unten, bis die Arme gestreckt sind.', 'Langsam zurück, Ellbogen bleiben stehen.'],
+      breath: 'Ausatmen beim Drücken.', mistakes: ['Ellbogen gehen nach vorne', 'Oberkörper drückt mit'],
+      cue: 'Nur die Unterarme bewegen sich.', yt: 'Trizepsdrücken Kabel Ausführung', alt: ['Dips an der Bank'] },
+    benchdip: { name: 'Dips an der Bank', cat: 'arme', group: 'upper', sets: 3, reps: 10, weight: null, bw: true, inc: 0, rest: 60, equip: 'Bank oder Stuhl', gear: ['bench', 'none'],
+      prim: ['triceps'], sec: ['frontdelt', 'chest'],
+      steps: ['Hände schulterbreit hinter dir auf die Bankkante.', 'Beine nach vorne, angewinkelt ist leichter.', 'Beug die Arme, bis die Oberarme etwa waagerecht sind.', 'Hochdrücken, Po bleibt nah an der Bank.'],
+      breath: 'Ausatmen beim Hochdrücken.', mistakes: ['Zu tief, Schultern rollen nach vorne', 'Ellbogen weit nach außen'],
+      cue: 'Ellbogen zeigen nach hinten.', yt: 'Bench Dips richtige Ausführung', alt: ['Trizepsdrücken am Kabel'] },
+    kneepushup: { name: 'Liegestütze auf den Knien', cat: 'brust', group: 'upper', sets: 3, reps: 10, weight: null, bw: true, inc: 0, rest: 60, equip: 'Matte', gear: ['none'],
+      prim: ['chest'], sec: ['triceps', 'frontdelt', 'abs'],
+      steps: ['Knie am Boden, Hände etwas breiter als schulterbreit.', 'Körper gerade von den Knien bis zum Kopf.', 'Brust zum Boden absenken, Ellbogen schräg nach hinten.', 'Kräftig hochdrücken.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Po in der Luft', 'Ellbogen weit nach außen'],
+      cue: 'Ein Brett auf Knien.', yt: 'Knie Liegestütze richtige Ausführung', alt: ['Liegestütze'] },
+    pushup: { name: 'Liegestütze', cat: 'brust', group: 'upper', sets: 3, reps: 8, weight: null, bw: true, inc: 0, rest: 75, equip: 'Matte', gear: ['none'],
+      prim: ['chest'], sec: ['triceps', 'frontdelt', 'abs'],
+      steps: ['Hoher Stütz, Hände etwas breiter als schulterbreit.', 'Körper bildet eine gerade Linie.', 'Brust kontrolliert zum Boden, Ellbogen schräg nach hinten.', 'Hochdrücken, ohne dass die Hüfte durchhängt.'],
+      breath: 'Einatmen nach unten, ausatmen nach oben.', mistakes: ['Hüfte hängt durch', 'Nur halbe Bewegung'],
+      cue: 'Bauch fest, Körper wie ein Brett.', yt: 'Liegestütze Frauen richtige Ausführung', alt: ['Liegestütze auf den Knien'] },
+    chestpress: { name: 'Brustpresse', cat: 'brust', group: 'upper', sets: 3, reps: 10, weight: 15, inc: 2.5, rest: 75, equip: 'Brustpresse', gear: ['machine'],
+      prim: ['chest'], sec: ['triceps', 'frontdelt'],
+      steps: ['Sitz so einstellen, dass die Griffe auf Brusthöhe sind.', 'Rücken an die Lehne, Schulterblätter zusammen.', 'Griffe nach vorne drücken, bis die Arme fast gestreckt sind.', 'Langsam zurück, bis du eine leichte Dehnung spürst.'],
+      breath: 'Ausatmen beim Drücken.', mistakes: ['Schultern rollen nach vorne', 'Arme ganz durchgedrückt'],
+      cue: 'Brust raus, weg drücken.', yt: 'Brustpresse Maschine Ausführung', alt: ['Butterfly', 'Liegestütze auf den Knien'] },
+    ohext: { name: 'Trizeps über Kopf', cat: 'arme', group: 'upper', sets: 3, reps: 12, weight: 4, inc: 1, rest: 60, equip: 'Eine Kurzhantel', gear: ['db'],
+      prim: ['triceps'], sec: [],
+      steps: ['Hantel mit beiden Händen über den Kopf halten.', 'Ellbogen zeigen nach vorne oben und bleiben dort.', 'Hantel hinter den Kopf absenken.', 'Wieder nach oben strecken.'],
+      breath: 'Ausatmen beim Strecken.', mistakes: ['Ellbogen gehen weit auseinander', 'Hohlkreuz'],
+      cue: 'Oberarme bleiben neben den Ohren.', yt: 'Trizeps Überkopf Kurzhantel Ausführung', alt: ['Trizepsdrücken am Kabel'] },
+    backext: { name: 'Rückenstrecker', sub: 'Hyperextension', cat: 'ruecken', group: 'upper', sets: 3, reps: 12, weight: null, bw: true, inc: 0, rest: 60, equip: 'Hyperextension Bank', gear: ['machine'],
+      prim: ['lowback', 'glutes'], sec: ['hams'],
+      steps: ['Hüfte knapp über dem Polster, Füße fest.', 'Arme vor der Brust verschränken.', 'Oberkörper mit geradem Rücken absenken.', 'Über Po und Rücken aufrichten, bis der Körper eine Linie bildet.'],
+      breath: 'Ausatmen beim Aufrichten.', mistakes: ['Überstrecken oben', 'Schwung'],
+      cue: 'Bis zur Linie, nicht weiter.', yt: 'Hyperextension richtige Ausführung', alt: ['Superman'] },
+
+    jumpingjack: { name: 'Hampelmann', sub: 'Jumping Jacks', cat: 'cardio', group: 'core', time: 40, sets: 3, reps: 40, weight: null, bw: true, inc: 0, rest: 30, equip: 'Ohne Geräte', gear: ['none'],
+      prim: ['calves', 'sidedelt'], sec: ['quads', 'glutemed'],
+      steps: ['Aufrecht stehen, Arme neben dem Körper.', 'Spring in eine breite Grätsche und führ die Arme über den Kopf.', 'Spring zurück in die Ausgangsposition.', 'Locker und rhythmisch bleiben.'],
+      breath: 'Gleichmäßig atmen.', mistakes: ['Auf den Fersen landen', 'Arme nur halb hoch'],
+      cue: 'Leise landen.', yt: 'Jumping Jacks Ausführung', alt: [] },
+    squatjump: { name: 'Squat Jumps', cat: 'cardio', group: 'legs', sets: 3, reps: 10, weight: null, bw: true, inc: 0, rest: 60, equip: 'Ohne Geräte', gear: ['none'],
+      prim: ['quads', 'glutes'], sec: ['calves'],
+      steps: ['Hüftbreit stehen.', 'In die Kniebeuge gehen, Arme schwingen nach hinten.', 'Explosiv hochspringen, Arme nach oben.', 'Weich über die Fußballen landen und direkt in die nächste Beuge.'],
+      breath: 'Ausatmen beim Sprung.', mistakes: ['Harte Landung mit gestreckten Knien', 'Knie fallen nach innen'],
+      cue: 'Landen wie eine Katze.', yt: 'Squat Jumps Ausführung', alt: ['Kniebeugen'] }
+  });
+  /* Kategorien und Geräte auch für die bisherigen Übungen */
+  const CAT0 = { sumo: 'po', split: 'po', hipthrust: 'po', band: 'po', abductor: 'po', kickback: 'po', latpull: 'ruecken', row: 'ruecken', facepull: 'ruecken', butterfly: 'brust' };
+  const GEAR0 = { sumo: ['kb', 'db'], split: ['db', 'bench'], hipthrust: ['bar', 'bench'], band: ['band'], abductor: ['machine'], kickback: ['cable'], latpull: ['machine'], row: ['cable'], facepull: ['cable'], butterfly: ['machine'] };
+  Object.values(EX).forEach(e => { if (!e.cat) e.cat = e.group === 'abs' ? 'core' : 'po'; });
+  Object.entries(CAT0).forEach(([k, v]) => EX[k].cat = v);
+  Object.entries(GEAR0).forEach(([k, v]) => EX[k].gear = v);
+  Object.values(EX).forEach(e => { if (!e.gear) e.gear = ['none']; });
+  const CATS = [['po', 'Po & Beine'], ['core', 'Bauch & Core'], ['ruecken', 'Rücken'], ['brust', 'Brust & Schultern'], ['arme', 'Arme'], ['cardio', 'Ausdauer']];
+
   Object.entries(EX).forEach(([id, e]) => e.id = id);
 
   const ABS = ['cycleR', 'cycleL', 'situps', 'situphold', 'lowtwist', 'twist', 'singleleg', 'legraises', 'deadbug'];
@@ -1024,7 +1322,7 @@ const DATA = (() => {
   const MUSCLES = {
     glutes: 'Großer Gesäßmuskel', glutemed: 'Seitlicher Po', quads: 'Oberschenkel vorne', hams: 'Oberschenkel hinten', adductors: 'Innenschenkel',
     abs: 'Gerader Bauchmuskel', obliques: 'Seitliche Bauchmuskeln', hipflex: 'Hüftbeuger', lowback: 'Unterer Rücken', lats: 'Breiter Rückenmuskel',
-    midback: 'Mittlerer Rücken', traps: 'Oberer Trapez', reardelt: 'Hintere Schulter', frontdelt: 'Vordere Schulter', chest: 'Brust', biceps: 'Bizeps', calves: 'Waden'
+    midback: 'Mittlerer Rücken', traps: 'Oberer Trapez', reardelt: 'Hintere Schulter', frontdelt: 'Vordere Schulter', sidedelt: 'Seitliche Schulter', chest: 'Brust', biceps: 'Bizeps', triceps: 'Trizeps', calves: 'Waden'
   };
 
   /* Erfolge */
@@ -1131,7 +1429,18 @@ const DATA = (() => {
   const THIRSTY = ['Ich hab ein bisschen Durst.', 'Ein Training wäre jetzt wie ein Glas Wasser für mich.', 'Ich lass die Blätter nur kurz hängen. Ich warte auf dich.'];
   const HOLIDAYS_FIXED = ['01-01', '05-01', '10-03', '12-25', '12-26'];
 
-  return { EX, ABS, WORKOUTS, MUSCLES, ACH, RAR: R, POTS, DECO, WISSEN, FAQ, SAYINGS, THIRSTY, HOLIDAYS_FIXED };
+  const PRESETS = [
+    { name: 'Beine & Po + Abs', variant: 'A', icon: 'flower', color: 'peach', ex: ['hipthrust', 'sumo', 'split', 'band', 'abductor', 'kickback'], abs: true },
+    { name: 'Beine & Po + Abs', variant: 'B', icon: 'leaf', color: 'mint', ex: ['sumo', 'split', 'hipthrust', 'band', 'abductor', 'kickback'], abs: true },
+    { name: 'Arme & Rücken', icon: 'dumbbell', color: 'lav', ex: ['latpull', 'row', 'facepull', 'butterfly'], abs: false },
+    { name: 'Po Fokus Studio', icon: 'crown', color: 'peach', ex: ['hipthrust', 'rdl', 'legpress', 'pullthrough', 'abductor', 'kickback'], abs: false },
+    { name: 'Po zuhause', icon: 'sprout', color: 'mint', ex: ['glutebridge', 'squat', 'curtsy', 'donkey', 'clamshell', 'sidelegraise'], abs: false },
+    { name: 'Bauch & Core', icon: 'sun', color: 'sky', ex: ['plank', 'crunch', 'revcrunch', 'birddog', 'sideplank', 'flutter'], abs: false },
+    { name: 'Ganzkörper', icon: 'star', color: 'lav', ex: ['goblet', 'rdl', 'dbrow', 'shoulderpress', 'kneepushup', 'plank'], abs: false },
+    { name: 'Oberkörper zuhause', icon: 'heart', color: 'sky', ex: ['kneepushup', 'benchdip', 'superman', 'shouldertap', 'plank'], abs: false }
+  ];
+  const PICONS = ['flower', 'leaf', 'sprout', 'sun', 'moon', 'star', 'crown', 'heart', 'flame', 'drop', 'dumbbell', 'kettle', 'muscle', 'sparkle', 'timer', 'garden'];
+  return { EX, ABS, WORKOUTS, MUSCLES, CATS, PRESETS, PICONS, ACH, RAR: R, POTS, DECO, WISSEN, FAQ, SAYINGS, THIRSTY, HOLIDAYS_FIXED };
 })();
 
 /* Bloom: Zustand, Speicher, abgeleitete Werte */
@@ -1145,7 +1454,7 @@ const Store = (() => {
     active: 0, sessions: [], cur: {}, names: {}, ach: {}, achSeen: {},
     guides: {}, wissen: {}, taps: 0, tap3: false, backupDone: false, renamed: false, revived: 0,
     settings: { sound: true, haptics: true, motion: 'auto' },
-    decoOn: ['can'], lastSeenG: 0, lastSeenWilt: 0, run: null, pendingWater: null, potSeen: {}
+    decoOn: ['can'], lastSeenG: 0, lastSeenWilt: 0, run: null, pendingWater: null, potSeen: {}, plans: null
   });
   let S = fresh(), loadError = false;
   let raw = null;
@@ -1154,6 +1463,15 @@ const Store = (() => {
     try { S = Object.assign(fresh(), JSON.parse(raw)); if (!Array.isArray(S.plants) || !S.plants.length) throw new Error('plants'); S.active = Math.min(Math.max(0, S.active | 0), S.plants.length - 1); }
     catch (e) { loadError = true; S = fresh(); try { localStorage.setItem(KEY + '-defekt-' + Date.now(), raw); } catch (e2) { } }
   }
+  function defaultPlans() {
+    return ['LA', 'LB', 'AR'].map(id => { const w = DATA.WORKOUTS[id]; return { id, name: w.name, variant: w.variant || '', note: w.note || '', icon: id === 'LA' ? 'flower' : id === 'LB' ? 'leaf' : 'dumbbell', color: w.color, abs: !!w.abs, ex: w.ex.map(x => ({ id: x, sets: DATA.EX[x].sets })) }; });
+  }
+  function migrate() {
+    if (!Array.isArray(S.plans) || !S.plans.length) S.plans = defaultPlans();
+    S.plans.forEach(p => { p.ex = (p.ex || []).filter(x => x && DATA.EX[x.id]); });
+    if (S.run && !S.run.pname) S.run.pname = (DATA.WORKOUTS[S.run.wid] || {}).name || 'Training';
+  }
+  migrate();
   const flush = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch (e) { storageOk = false; } };
   addEventListener('pagehide', () => { clearTimeout(t); flush(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearTimeout(t); flush(); } });
@@ -1183,11 +1501,23 @@ const Store = (() => {
 
   /* Sitzungen */
   const sessions = () => S.sessions.slice().sort((a, b) => a.end - b.end);
+  const counts = s => s.water !== false;
+  const valid = () => sessions().filter(counts);
+  function plan(wid) {
+    const p = S.plans.find(x => x.id === wid); if (p) return p;
+    const w = DATA.WORKOUTS[wid];
+    if (w) return { id: wid, name: w.name, variant: w.variant || '', note: '', icon: 'dumbbell', color: w.color, abs: w.abs, ex: w.ex.map(x => ({ id: x, sets: DATA.EX[x].sets })) };
+    return { id: wid, name: 'Training', variant: '', note: '', icon: 'dumbbell', color: 'lav', abs: false, ex: [] };
+  }
+  const planName = s => s.pname || (plan(s.wid).name + (plan(s.wid).variant ? ' ' + plan(s.wid).variant : ''));
+  function savePlan(p) { const i = S.plans.findIndex(x => x.id === p.id); if (i >= 0) S.plans[i] = p; else S.plans.push(p); save(); }
+  function deletePlan(id) { S.plans = S.plans.filter(x => x.id !== id); save(); }
+  const wateredToday = (now = Date.now()) => valid().some(s => dkey(s.end) === dkey(now));
   function sessVol(s) {
     let v = 0; (s.ex || []).forEach(e => (e.sub ? [] : e.sets || []).forEach(st => { if (st.w && st.r) v += st.w * st.r * (e.perSide ? 2 : 1); })); return v;
   }
   function annotate() {
-    const list = sessions(), byWeek = {}, fert = new Set();
+    const list = valid(), byWeek = {}, fert = new Set();
     list.forEach(s => {
       const k = wkey(s.end); byWeek[k] = byWeek[k] || []; byWeek[k].push(s);
       if (byWeek[k].length === 4) fert.add(s.id);
@@ -1207,12 +1537,12 @@ const Store = (() => {
   function plantStage(pl = activePlant()) { return Plant.stageFromPoints(plantPoints(pl)); }
 
   function lastActivity() {
-    const l = sessions(); if (l.length) return l[l.length - 1].end;
+    const l = valid(); if (l.length) return l[l.length - 1].end;
     return activePlant().startedAt;
   }
   function wiltNow(now = Date.now()) {
     const days = (now - lastActivity()) / DAY;
-    const grace = S.sessions.length ? 4 : 6;
+    const grace = valid().length ? 4 : 6;
     return Math.min(1, Math.max(0, (days - grace) / 8));
   }
   const daysSince = () => Math.floor((Date.now() - lastActivity()) / DAY);
@@ -1241,21 +1571,14 @@ const Store = (() => {
   }
 
   function recommend() {
-    const wi = weekInfo(), list = sessions();
-    const lastLeg = list.filter(s => s.wid === 'LA' || s.wid === 'LB').pop();
-    const legNext = lastLeg && lastLeg.wid === 'LA' ? 'LB' : 'LA';
-    const last = list[list.length - 1];
-    const needLegs = 2 - wi.legs, needUp = 1 - wi.upper;
-    if (wi.count >= 3) return { wid: wi.upper < 1 ? 'AR' : legNext, reason: wi.count >= 4 ? 'Wochenziel und Dünger geschafft. Freiwillig weiter?' : 'Wochenziel geschafft. Eine vierte Einheit bringt Dünger.' };
-    if (needLegs > 0 && needUp > 0) {
-      if (last && (last.wid === 'LA' || last.wid === 'LB') && Date.now() - last.end < 3 * DAY) return { wid: 'AR', reason: 'Gestern oder kürzlich Beine, heute ist der Oberkörper dran.' };
-      return { wid: legNext, reason: needLegs === 2 ? 'Diese Woche fehlen noch beide Beintage.' : 'Ein Beintag fehlt noch.' };
-    }
-    if (needLegs > 0) {
-      const recentLeg = last && (last.wid === 'LA' || last.wid === 'LB') && Date.now() - last.end < 1.5 * DAY;
-      return { wid: legNext, reason: (needLegs === 2 ? 'Diese Woche fehlen noch beide Beintage.' : 'Ein Beintag fehlt noch diese Woche.') + (recentLeg ? ' Gönn deinen Beinen vorher am besten einen Ruhetag.' : '') };
-    }
-    return { wid: 'AR', reason: 'Arme & Rücken fehlt noch diese Woche.' };
+    const wi = weekInfo(), list = valid(), today = dkey(Date.now());
+    const pl = S.plans.filter(p => p.ex.length + (p.abs ? 1 : 0) >= 3); const ps = pl.length ? pl : S.plans;
+    const lastOf = id => { const s = list.filter(x => x.wid === id).pop(); return s ? s.end : 0; };
+    const cand = ps.filter(p => !list.some(s => s.wid === p.id && dkey(s.end) === today));
+    const pick = (cand.length ? cand : ps).slice().sort((a, b) => lastOf(a.id) - lastOf(b.id))[0];
+    const never = !lastOf(pick.id);
+    const base = wi.count >= 4 ? 'Wochenziel und Dünger geschafft. Freiwillig weiter?' : wi.count >= 3 ? 'Wochenziel geschafft. Eine vierte Einheit bringt Dünger.' : never ? 'Diesen Plan hast du noch nicht gemacht.' : 'Am längsten nicht mehr gemacht.';
+    return { wid: pick.id, reason: wateredToday() ? 'Heute hast du schon gegossen. Erholung ist auch Training.' : base };
   }
 
   /* Übungen */
@@ -1376,20 +1699,21 @@ const Store = (() => {
     obj.active = Math.min(Math.max(0, obj.active | 0), obj.plants.length - 1);
     return obj;
   }
-  function replaceAll(obj) { S = Object.assign(fresh(), obj, { run: null, pendingWater: null }); save(true); }
+  function replaceAll(obj) { S = Object.assign(fresh(), obj, { run: null, pendingWater: null }); migrate(); save(true); }
   function reset() { S = fresh(); save(true); }
 
   return {
     get, save, KEY, storageOk: () => storageOk, loadError: () => loadError, readyToIncrease,
     dkey, wkey, weekStart, isHoliday, DAY,
     sessions, sessVol, annotate, totalPoints, plantPoints, activePlant, plantStage, wiltNow, daysSince, lastActivity,
-    weekInfo, streaks, recommend, exName, exHistory, curWeight, suggestion, best, stats, checkAchievements,
+    weekInfo, streaks, recommend, plan, planName, savePlan, deletePlan, counts, valid, wateredToday, migrate, exName, exHistory, curWeight, suggestion, best, stats, checkAchievements,
     exportCode, importCode, replaceAll, reset
   };
 })();
 
 /* Bloom: Icons, Ton, Haptik, Partikel, Papierkorn */
 const ICON = {
+  search: 'M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M15.6 15.6 20.5 20.5',
   garden: 'M7.5 13.5h9l-1.2 7h-6.6z M6 13.5h12 M12 13.5c0-4 2-6.4 5.6-7.2-.2 3.4-2.3 5.6-5.6 5.6 M12 12c0-2.6-1.7-4.6-4.6-5 .1 2.4 1.8 4.2 4.6 4.6',
   dumbbell: 'M6.5 7.5v9 M17.5 7.5v9 M4 9.5v5 M20 9.5v5 M6.5 12h11',
   chart: 'M4 20h16 M7 16v-5 M12 16V6 M17 16v-8',
@@ -1452,7 +1776,7 @@ const FX = (() => {
   function ctx() {
     if (!st().sound) return null;
     try { if (navigator.audioSession && navigator.audioSession.type !== 'ambient') navigator.audioSession.type = 'ambient'; } catch (e) {}
-    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; } catch (e) { return null; }
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); return ac; } catch (e) { return null; }
   }
   function tone(freq, dur, type = 'sine', vol = .12, when = 0, slide = 0) {
     const a = ctx(); if (!a) return;
@@ -1470,8 +1794,9 @@ const FX = (() => {
     grow: () => { [392, 493.88, 587.33, 783.99, 987.77].forEach((f, i) => tone(f, 1.1, 'triangle', .05, i * .12)); },
     ach: () => { [659.25, 830.61, 987.77, 1318.5].forEach((f, i) => tone(f, .8, 'sine', .07, i * .07)); tone(1975, 1.2, 'sine', .03, .32); },
     bell: () => { tone(880, 1.4, 'sine', .1); tone(1320, 1, 'sine', .04, .02); },
-    tick: () => tone(1000, .05, 'square', .03),
-    go: () => tone(1320, .25, 'sine', .09),
+    tick: () => tone(1000, .07, 'sine', .09),
+    go: () => { tone(1320, .35, 'sine', .16); tone(1980, .25, 'sine', .05, .02); },
+    switch: () => { tone(1046.5, .45, 'sine', .17); tone(1568, .6, 'sine', .14, .16); tone(2093, .4, 'sine', .04, .17); },
     pr: () => { [784, 988, 1175].forEach((f, i) => tone(f, .5, 'triangle', .06, i * .08)); }
   };
   function play(n, ...a) { if (!unlocked) return; try { sfx[n] && sfx[n](...a); } catch (e) { } }
@@ -1532,7 +1857,7 @@ const FX = (() => {
   return { play, buzz, reduced, grain, petals, sparks };
 })();
 
-/* Bloom: animierte Übungsfiguren mit Volumen (FK + 2-Knochen-IK, Kapsel-Gliedmaßen, Torso-Profil) */
+/* Bloom: animierte Übungsfiguren mit Volumen, geprüft durch fig/check.js und fig/logic.js */
 const Figure = (() => {
   const G = 150;                       // Bodenlinie
   const LEN = { torso: 46, neck: 7, head: 9.5, ua: 25, fa: 23, th: 37, sh: 35, foot: 11 };
@@ -1568,20 +1893,32 @@ const Figure = (() => {
     if (Hc[1] > G - LEN.head - 1.2) Hc = [Hc[0], G - LEN.head - 1.2];
     const arm = (A, HA, eb) => {
       const cl = p => [p[0], Math.min(p[1], G - 3.2)];
-      if (HA) { const [e, h] = ik(S, cl(HA), LEN.ua, LEN.fa, eb ?? 1); return [S, cl(e), cl(h)]; }
-      const e = cl(add(S, A[0], LEN.ua)); return [S, e, cl(add(e, A[1], LEN.fa))];
+      if (HA) {
+        let [e, h] = ik(S, cl(HA), LEN.ua, LEN.fa, eb ?? 1);
+        if (e[1] > G - 3.2) [e, h] = ik(S, cl(HA), LEN.ua, LEN.fa, -(eb ?? 1));
+        return [S, e, h];
+      }
+      let e = add(S, A[0], LEN.ua), h = add(e, A[1], LEN.fa);
+      if (e[1] > G - 3.2 || h[1] > G - 3.2) {
+        const s0 = Math.sign((e[0] - S[0]) * (h[1] - e[1]) - (e[1] - S[1]) * (h[0] - e[0])) || 1;
+        [e, h] = ik(S, cl(h), LEN.ua, LEN.fa, s0);
+        if (e[1] > G - 3.2) [e, h] = ik(S, cl(h), LEN.ua, LEN.fa, -s0);
+      }
+      return [S, e, h];
     };
     const leg = (L, LA, kb) => {
       let k, a;
       if (LA) [k, a] = ik(P, LA, LEN.th, LEN.sh, kb ?? -1);
       else { k = add(P, L[0], LEN.th); a = add(k, L[1], LEN.sh); }
       const sa = angOf(k, a);
-      return [P, k, a, add(a, sa + 90 + (po.F || 0), LEN.foot)];
+      let toe = add(a, sa + 90 + (po.F || 0), LEN.foot);
+      if (toe[1] > G - .8) { const dy = Math.max(0, G - .8 - a[1]), dx = Math.sqrt(Math.max(0, LEN.foot * LEN.foot - dy * dy)); const sg = Math.sign(toe[0] - a[0]) || Math.sign(a[0] - k[0]) || 1; toe = [a[0] + sg * dx, Math.min(G - .8, a[1] + LEN.foot)]; }
+      return [P, k, a, toe];
     };
     return {
       P, S, Nk, Hc, T, Hd: po.Hd, ab: po.ab,
-      a1: arm(po.A, po.HA, po.eb), a2: arm(po.A2 || po.A, po.HA2 || po.HA, po.eb2 ?? po.eb),
-      l1: leg(po.L, po.LA, po.kb), l2: leg(po.L2 || po.L, po.LA2 || po.LA, po.kb2 ?? po.kb)
+      a1: arm(po.A, po.HA, po.eb), a2: po.A2 && !po.HA2 ? arm(po.A2) : arm(po.A2 || po.A, po.HA2 || (po.A && !po.HA ? undefined : po.HA), po.eb2 ?? po.eb),
+      l1: leg(po.L, po.LA, po.kb), l2: po.L2 && !po.LA2 ? leg(po.L2) : leg(po.L2 || po.L, po.LA2 || (po.L && !po.LA ? undefined : po.LA), po.kb2 ?? po.kb)
     };
   }
   /* Frontansicht */
@@ -1591,6 +1928,7 @@ const Figure = (() => {
     const Hc = [cx, S[1] - LEN.neck - LEN.head];
     const legs = [-1, 1].map(s => {
       const hip = [cx + s * hw, hy];
+      if (po.legsAbs) { const l = po.legsAbs[s < 0 ? 0 : 1]; return [hip, [cx + l[0], hy + l[1]], [cx + l[2], hy + l[3]]]; }
       if (po.knee) { const k = [cx + s * po.knee[0], hy + po.knee[1]]; const an = [cx + s * po.ank[0], po.ank[1]]; return [hip, k, an]; }
       const an = [cx + s * po.ank[0], po.ank[1]];
       const [k, a] = ik(hip, an, LEN.th, LEN.sh, s * (po.kOut ?? 1) * -1);
@@ -1605,7 +1943,10 @@ const Figure = (() => {
       const [e, h] = ik(sh, [cx + s * po.hand[0], S[1] + po.hand[1]], LEN.ua, LEN.fa, s * (po.eOut ?? 1));
       return [sh, e, h];
     });
-    return { S, Hc, hy, cx, legs, arms, hw, sw, seat: po.seat };
+    const lim = (a, b, L) => { const dd = Math.hypot(b[0] - a[0], b[1] - a[1]); return dd > L ? [a[0] + (b[0] - a[0]) * L / dd, a[1] + (b[1] - a[1]) * L / dd] : b; };
+    const fix = (ch, L1, L2) => { const e = lim(ch[0], ch[1], L1); const d0 = [ch[2][0] - ch[1][0], ch[2][1] - ch[1][1]]; return [ch[0], e, lim(e, [e[0] + d0[0], e[1] + d0[1]], L2)]; };
+    const arms2 = arms.map(a => fix(a, LEN.ua, LEN.fa)), legs2 = legs.map(l => fix(l, LEN.th, LEN.sh));
+    return { S, Hc, hy, cx, legs: legs2, arms: arms2, hw, sw, seat: po.seat };
   }
 
   const C = { skin: '#F3CBB5', skin2: '#E2B19A', top: '#B9A3D6', top2: '#A893CA', leg: '#8C78BF', leg2: '#B8AADA', hair: '#5E4A66', shoe: '#F2B8A0', shoe2: '#E9C3B3', sole: '#FFF6F0', tie: '#9CCBB2', ink: '#423748', blush: '#EE9F8A', band: '#A08DCB', mouth: '#B5756A', prop: '#D9CDE2', propD: '#B3A3C2', metal: '#9C8FA8', plate: '#9CCBB2', ground: '#E8DDE6' };
@@ -1767,8 +2108,8 @@ const Figure = (() => {
     kickback: {
       view: 'side', seq: [0, 1], hold: [.2, .5],
       f: [
-        { P: [92, Y(70)], T: 145, Hd: 8, HA: [150, Y(86)], eb: -1, HA2: [150, Y(86)], LA2: [96, Y(3)], kb2: -1, L: [6, -2] },
-        { P: [92, Y(70)], T: 145, Hd: 8, HA: [150, Y(86)], eb: -1, HA2: [150, Y(86)], LA2: [96, Y(3)], kb2: -1, L: [-48, -38] }
+        { P: [92, Y(70)], T: 145, Hd: 8, HA: [150, Y(86)], eb: 1, HA2: [150, Y(86)], LA2: [96, Y(3)], kb2: -1, L: [10, -20] },
+        { P: [92, Y(70)], T: 145, Hd: 8, HA: [150, Y(86)], eb: 1, HA2: [150, Y(86)], LA2: [96, Y(3)], kb2: -1, L: [-48, -38] }
       ],
       props: k => tower(160) + `<rect x="146" y="${Y(90)}" width="18" height="6" rx="3" fill="${C.propD}"/>` + tower(22) + cable([26, Y(10)], k.l1[2])
     },
@@ -1828,8 +2169,8 @@ const Figure = (() => {
       view: 'side', seq: [0, 1, 0, 2], hold: [.15, .3, .15, .3],
       f: [
         { P: [100, Y(9)], T: -90, Hd: 0, A: [180, 180], A2: [180, 180], L: [178, 90], L2: [178, 90], F: -20 },
-        { P: [100, Y(9)], T: -90, Hd: 0, A: [-100, -100], A2: [180, 180], L: [178, 90], L2: [104, 100], F: -20 },
-        { P: [100, Y(9)], T: -90, Hd: 0, A: [180, 180], A2: [-100, -100], L: [104, 100], L2: [178, 90], F: -20 }
+        { P: [100, Y(9)], T: -90, Hd: 0, A: [262, 262], A2: [180, 180], L: [178, 90], L2: [104, 100], F: -20 },
+        { P: [100, Y(9)], T: -90, Hd: 0, A: [180, 180], A2: [262, 262], L: [104, 100], L2: [178, 90], F: -20 }
       ], props: () => mat
     },
     latpull: {
@@ -1865,26 +2206,272 @@ const Figure = (() => {
     }
   };
   LIB.cycleL = { ...LIB.cycleR, f: [LIB.cycleR.f[1], LIB.cycleR.f[0]] };
+  /* Neue Übungen (Version 2): Requisiten */
+  const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C.prop}"/>`;
+  const wall = x => `<rect x="${x - 5}" y="10" width="8" height="${G - 10}" rx="2" fill="${C.prop}"/>`;
+  const barH = (p, w = 34) => `<path d="M${(p[0] - w / 2).toFixed(1)} ${p[1].toFixed(1)}h${w}" stroke="${C.metal}" stroke-width="3" stroke-linecap="round"/>`;
+  const barSide = p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="9" fill="${C.plate}" opacity=".95"/><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${C.metal}"/>`;
+  const pad = (p, r = 5) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${C.propD}"/>`;
+  const seatSide = (x, y, w) => `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="${C.prop}"/><path d="M${x + w / 2} ${y + 7}V${G}" stroke="${C.propD}" stroke-width="5"/>`;
+  const H = (k, i = 1) => (i === 1 ? k.a1 : k.a2)[2];
+  const STAND = { P: [96, Y(73)], T: 180, Hd: 0, LA: [100, Y(3)], LA2: [94, Y(3)], A: [4, 2], A2: [-4, -2] };
+  const SUP = { P: [104, Y(9)], T: -90, Hd: 0 };
+  Object.assign(LIB, {
+    /* Po & Beine */
+    glutebridge: { view: 'side', seq: [0, 1], hold: [.3, .6],
+      f: [{ ...SUP, A: [86, 90], LA: [140, Y(3)], kb: -1, F: -10 }, { P: [104, Y(36)], ST: [60, Y(12)], Hd: -16, A: [92, 92], LA: [140, Y(3)], kb: -1, F: -10 }],
+      props: () => mat },
+    singlebridge: { view: 'side', seq: [0, 1], hold: [.3, .6],
+      f: [{ ...SUP, A: [86, 90], LA: [140, Y(3)], kb: -1, L2: [150, 100], F: -10 }, { P: [104, Y(36)], ST: [60, Y(12)], Hd: -16, A: [92, 92], LA: [140, Y(3)], kb: -1, L2: [116, 116], F: -10 }],
+      props: () => mat },
+    goodmorning: { view: 'side', seq: [0, 1], hold: [.3, .3],
+      f: [{ P: [96, Y(73)], T: 180, Hd: 0, LA: [100, Y(3)], LA2: [96, Y(3)], HA: [112, Y(108)], eb: 1, HA2: [110, Y(108)] },
+          { P: [84, Y(70)], T: 108, Hd: 10, LA: [100, Y(3)], LA2: [96, Y(3)], HA: [124, Y(86)], eb: 1, HA2: [122, Y(86)] }],
+      props: k => barSide([k.S[0] + Math.cos(k.T * D) * 6, k.S[1] - Math.sin(k.T * D) * 6]) },
+    goblet: { view: 'front', seq: [0, 1], hold: [.3, .3],
+      f: [{ hy: Y(73), ank: [20, Y(2)], elb: [10, 24], hand: [4, 14], kOut: 1 }, { hy: Y(44), ank: [22, Y(2)], elb: [12, 20], hand: [4, 12], kOut: 1, tShort: .96 }],
+      props: () => '', over: f => kb([f.S[0], f.arms[0][2][1] - 6]) },
+    squat: { view: 'side', seq: [0, 1], hold: [.3, .3],
+      f: [{ ...STAND, A: [6, 3], A2: [-2, -1] }, { P: [78, Y(46)], T: 148, Hd: -14, LA: [100, Y(3)], LA2: [96, Y(3)], A: [92, 90], A2: [88, 88] }],
+      props: () => '' },
+    rdl: { view: 'side', seq: [0, 1], hold: [.3, .3],
+      f: [{ ...STAND, A: [2, 0], A2: [-2, 0] }, { P: [86, Y(70)], T: 106, Hd: 12, LA: [100, Y(3)], LA2: [96, Y(3)], A: [2, 0], A2: [0, 0] }],
+      props: k => db([H(k)[0], H(k)[1] + 2]) },
+    sldl: { view: 'side', seq: [0, 1], hold: [.3, .45],
+      f: [{ P: [96, Y(73)], T: 180, Hd: 0, LA: [100, Y(3)], L2: [-6, 4], A: [2, 0], A2: [-2, 0] },
+          { P: [88, Y(71)], T: 102, Hd: 10, LA: [100, Y(3)], L2: [-80, -80], A: [2, 0], A2: [0, 0], F: 0 }],
+      props: k => db([H(k)[0], H(k)[1] + 2]) },
+    revlunge: { view: 'side', seq: [0, 1], hold: [.3, .3],
+      f: [{ ...STAND, A: [1, 0], A2: [-1, 0] }, { P: [92, Y(43)], T: 178, Hd: 0, LA: [114, Y(3)], LA2: [56, Y(3)], kb2: -1, A: [1, 0], A2: [-1, 0], F: 0 }],
+      props: k => db([H(k)[0], H(k)[1] + 3], 90) },
+    curtsy: { view: 'front', seq: [0, 1], hold: [.3, .3],
+      f: [{ hy: Y(73), legsAbs: [[-9, 37, -10, Y(2) - Y(73)], [9, 37, 10, Y(2) - Y(73)]], elb: [16, 22], hand: [6, 34] },
+          { hy: Y(50), legsAbs: [[-16, 28, -14, Y(2) - Y(50)], [-4, 32, -26, Y(3) - Y(50)]], elb: [16, 22], hand: [6, 34], tShort: .97 }],
+      props: () => '' },
+    stepup: { view: 'side', seq: [0, 1], hold: [.25, .35], tf: { s: .86 },
+      f: [{ P: [84, Y(73)], T: 178, Hd: 0, LA: [122, Y(31)], kb: -1, LA2: [80, Y(3)], A: [8, 4], A2: [-6, -2] },
+          { P: [122, Y(98)], T: 180, Hd: 0, LA: [124, Y(31)], kb: -1, L2: [70, -10], A: [-6, -2], A2: [10, 6] }],
+      props: () => box(108, Y(28), 44, 28) },
+    sidelunge: { view: 'front', seq: [0, 1, 0, 2], hold: [.15, .3, .15, .3],
+      f: [{ hy: Y(73), legsAbs: [[-12, 37, -18, Y(2) - Y(73)], [12, 37, 18, Y(2) - Y(73)]], elb: [6, 22], hand: [2, 18] },
+          { hy: Y(52), cx: 84, legsAbs: [[-20, 30, -16, Y(2) - Y(52)], [26, 28, 52, Y(2) - Y(52)]], elb: [6, 22], hand: [2, 18], tShort: .95 },
+          { hy: Y(52), cx: 116, legsAbs: [[-26, 28, -52, Y(2) - Y(52)], [20, 30, 16, Y(2) - Y(52)]], elb: [6, 22], hand: [2, 18], tShort: .95 }],
+      props: () => '' },
+    donkey: { view: 'side', seq: [0, 1], hold: [.2, .45],
+      f: [{ P: [72, Y(40)], T: 92, Hd: 0, HA: [116, Y(3)], eb: 1, HA2: [114, Y(3)], L: [0, -90], L2: [-2, -90], F: -20 },
+          { P: [72, Y(42)], T: 94, Hd: 0, HA: [116, Y(3)], eb: 1, HA2: [114, Y(3)], L: [-118, -182], L2: [-2, -90], F: -20 }],
+      props: () => mat },
+    clamshell: { view: 'front', seq: [0, 1], hold: [.25, .45], tf: { rot: -90, px: 100, py: 80, dy: 55 }, under: mat,
+      f: [{ hy: Y(73), legsAbs: [[-4, 24, -2, 50], [4, 24, 2, 50]], armsAbs: [[-14, -22, -12, -44], [16, 22, 14, 44]] },
+          { hy: Y(73), legsAbs: [[-4, 24, -2, 50], [22, 20, 3, 50]], armsAbs: [[-14, -22, -12, -44], [16, 22, 14, 44]] }],
+      props: () => '' },
+    sidelegraise: { view: 'front', seq: [0, 1], hold: [.25, .45], tf: { rot: -90, px: 100, py: 80, dy: 55 }, under: mat,
+      f: [{ hy: Y(73), legsAbs: [[-7, 37, -8, 71], [7, 37, 8, 71]], armsAbs: [[-14, -22, -12, -44], [16, 22, 14, 44]] },
+          { hy: Y(73), legsAbs: [[-7, 37, -8, 71], [24, 33, 40, 64]], armsAbs: [[-14, -22, -12, -44], [16, 22, 14, 44]] }],
+      props: () => '' },
+    legpress: { view: 'side', seq: [0, 1], hold: [.3, .3],
+      f: [{ P: [74, Y(38)], T: -150, Hd: -30, LA: [116, Y(68)], kb: -1, HA: [80, Y(30)], eb: 1, F: -40 },
+          { P: [74, Y(38)], T: -150, Hd: -30, LA: [138, Y(92)], kb: -1, HA: [80, Y(30)], eb: 1, F: -40 }],
+      props: k => { const a = k.l1[2]; return `<path d="M30 ${Y(16)}L58 ${Y(30)}" stroke="${C.prop}" stroke-width="7" stroke-linecap="round"/><path d="M28 ${Y(30)}L46 ${Y(74)}" stroke="${C.prop}" stroke-width="7" stroke-linecap="round"/><path d="M${(a[0] - 4).toFixed(1)} ${(a[1] + 14).toFixed(1)}L${(a[0] + 16).toFixed(1)} ${(a[1] - 8).toFixed(1)}" stroke="${C.propD}" stroke-width="6" stroke-linecap="round"/><path d="M40 ${Y(2)}L${(a[0] + 4).toFixed(1)} ${(a[1] + 6).toFixed(1)}" stroke="${C.ground}" stroke-width="3"/>`; } },
+    legcurl: { view: 'side', seq: [0, 1], hold: [.25, .4],
+      f: [{ P: [86, Y(34)], T: 94, Hd: 18, HA: [146, Y(26)], eb: 1, L: [-90, -90], F: 0 },
+          { P: [86, Y(34)], T: 94, Hd: 18, HA: [146, Y(26)], eb: 1, L: [-90, -188], F: 0 }],
+      props: k => bench(40, Y(28), 116) + pad([k.l1[2][0] - 2, k.l1[2][1] - 6]) },
+    legext: { view: 'side', seq: [0, 1], hold: [.25, .4],
+      f: [{ P: [76, Y(54)], T: 186, Hd: 0, HA: [84, Y(48)], eb: 1, L: [90, 8], F: -10 },
+          { P: [76, Y(54)], T: 186, Hd: 0, HA: [84, Y(48)], eb: 1, L: [90, 86], F: -10 }],
+      props: k => seatSide(58, Y(52), 52) + `<path d="M62 ${Y(52)}L56 ${Y(106)}" stroke="${C.prop}" stroke-width="7" stroke-linecap="round"/>` + pad([k.l1[2][0] + 2, k.l1[2][1] - 2]) },
+    adductor: { view: 'front', seq: [0, 1], hold: [.3, .45],
+      f: [{ hy: Y(62), knee: [38, 10], ank: [33, Y(4)], elb: [26, 26], hand: [30, 42] }, { hy: Y(62), knee: [15, 10], ank: [15, Y(4)], elb: [26, 26], hand: [30, 42] }],
+      props: f => `<rect x="62" y="${Y(64)}" width="76" height="10" rx="5" fill="${C.prop}"/><rect x="${(f.legs[0][1][0] + 3).toFixed(1)}" y="${(f.legs[0][1][1] - 8).toFixed(1)}" width="7" height="18" rx="3.5" fill="${C.propD}"/><rect x="${(f.legs[1][1][0] - 10).toFixed(1)}" y="${(f.legs[1][1][1] - 8).toFixed(1)}" width="7" height="18" rx="3.5" fill="${C.propD}"/><path d="M100 ${Y(54)}V${G}" stroke="${C.propD}" stroke-width="5"/>` },
+    calfraise: { view: 'side', seq: [0, 1], hold: [.25, .45], tf: { s: .9 },
+      f: [{ P: [96, Y(78)], T: 180, Hd: 0, LA: [96, Y(9)], LA2: [94, Y(9)], F: 12, HA: [132, Y(94)], eb: 1, A2: [-4, -2] },
+          { P: [96, Y(86)], T: 180, Hd: 0, LA: [98, Y(17)], LA2: [96, Y(17)], F: -34, HA: [132, Y(100)], eb: 1, A2: [-4, -2] }],
+      props: () => box(96, Y(8), 30, 8) + tower(140) },
+    bandwalk: { view: 'front', seq: [0, 1, 0, 2], hold: [.12, .12, .12, .12],
+      f: [{ hy: Y(62), ank: [18, Y(2)], elb: [10, 22], hand: [4, 18], kOut: 1, cx: 100 }, { hy: Y(62), ank: [30, Y(2)], elb: [10, 22], hand: [4, 18], kOut: 1, cx: 108 }, { hy: Y(62), ank: [30, Y(2)], elb: [10, 22], hand: [4, 18], kOut: 1, cx: 92 }],
+      props: f => { const a = f.legs[0][2], b = f.legs[1][2]; return `<path d="M${a[0].toFixed(1)} ${(a[1] - 6).toFixed(1)} Q${f.cx} ${(a[1] - 3).toFixed(1)} ${b[0].toFixed(1)} ${(b[1] - 6).toFixed(1)}" stroke="#E9A58A" stroke-width="4" fill="none" stroke-linecap="round"/>`; } },
+    wallsit: { view: 'side', seq: [0, 1], hold: [.9, .9],
+      f: [{ P: [54, Y(40)], T: 180, Hd: 0, L: [90, 0], L2: [88, 2], A: [8, 2], A2: [6, 2], F: 0 },
+          { P: [54, Y(41)], T: 180, Hd: 2, L: [90, 1], L2: [88, 3], A: [8, 4], A2: [6, 4], F: 0 }],
+      props: () => wall(38) },
+    sumodl: { view: 'front', seq: [0, 1], hold: [.3, .3],
+      f: [{ hy: Y(48), ank: [33, Y(2)], elb: [8, 24], hand: [4, 46], kOut: 1, tShort: .9 }, { hy: Y(73), ank: [33, Y(2)], elb: [10, 25], hand: [4, 48], kOut: 1 }],
+      props: f => kb([f.cx, f.arms[0][2][1] + 2]) },
+    kbswing: { view: 'side', seq: [0, 1], hold: [.08, .12], seg: .6,
+      f: [{ P: [84, Y(66)], T: 112, Hd: 14, LA: [100, Y(3)], LA2: [96, Y(3)], A: [-24, -30], A2: [-24, -30] },
+          { P: [94, Y(73)], T: 182, Hd: 0, LA: [100, Y(3)], LA2: [96, Y(3)], A: [94, 92], A2: [94, 92] }],
+      props: () => '', over: k => kb([H(k)[0] + 2, H(k)[1] - 4]) },
+    pullthrough: { view: 'side', seq: [0, 1], hold: [.2, .35],
+      f: [{ P: [92, Y(66)], T: 114, Hd: 14, LA: [108, Y(3)], LA2: [104, Y(3)], A: [-20, -26], A2: [-20, -26] },
+          { P: [100, Y(73)], T: 182, Hd: 0, LA: [108, Y(3)], LA2: [104, Y(3)], A: [8, 6], A2: [8, 6] }],
+      props: k => tower(24) + cable([28, Y(14)], H(k)) },
 
+    /* Bauch & Core */
+    plank: { view: 'side', seq: [0, 1], hold: [.9, .9],
+      f: [{ P: [84, Y(27)], T: 95, Hd: 6, A: [2, 90], A2: [2, 90], LA: [16, Y(3)], LA2: [14, Y(3)], kb: 1, F: -15 },
+          { P: [84, Y(28)], T: 95, Hd: 8, A: [2, 90], A2: [2, 90], LA: [16, Y(3)], LA2: [14, Y(3)], kb: 1, F: -15 }],
+      props: () => mat },
+    sideplank: { view: 'front', seq: [0, 1], hold: [.7, .7], tf: { rot: -72, px: 100, py: 80, dx: -6, dy: 43 }, under: mat,
+      f: [{ hy: Y(73), legsAbs: [[-8, 37, -6, 71], [8, 37, 6, 71]], armsAbs: [[-37, 10, -44, -11], [6, 16, 4, 34]] },
+          { hy: Y(73), legsAbs: [[-8, 37, -6, 71], [8, 37, 6, 71]], armsAbs: [[-37, 10, -44, -11], [16, -16, 18, -38]] }],
+      props: () => '' },
+    crunch: { view: 'side', seq: [0, 1], hold: [.2, .35],
+      f: [{ ...SUP, HA: [52, Y(22)], eb: 1, ab: 1, LA: [140, Y(3)], kb: -1, F: -10 }, { P: [104, Y(9)], T: -122, Hd: -16, HA: [56, Y(44)], eb: 1, ab: 1, LA: [140, Y(3)], kb: -1, F: -10 }],
+      props: () => mat },
+    revcrunch: { view: 'side', seq: [0, 1], hold: [.2, .35],
+      f: [{ ...SUP, A: [86, 90], A2: [86, 90], L: [178, 92], F: -20 }, { P: [104, Y(14)], T: -84, Hd: 0, A: [86, 90], A2: [86, 90], L: [214, 148], F: -20 }],
+      props: () => mat },
+    mountainclimber: { view: 'side', seq: [0, 1], hold: [.05, .05], seg: .42,
+      f: [{ P: [80, Y(44)], T: 100, Hd: 10, HA: [124, Y(3)], eb: -1, HA2: [122, Y(3)], LA: [108, Y(16)], kb: -1, LA2: [22, Y(3)], kb2: -1, F: 10 },
+          { P: [80, Y(44)], T: 100, Hd: 10, HA: [124, Y(3)], eb: -1, HA2: [122, Y(3)], LA: [22, Y(3)], kb: -1, LA2: [108, Y(16)], kb2: -1, F: 10 }],
+      props: () => mat },
+    birddog: { view: 'side', seq: [0, 1], hold: [.2, .55],
+      f: [{ P: [80, Y(40)], T: 92, Hd: 0, HA: [124, Y(3)], eb: 1, HA2: [122, Y(3)], L: [0, -90], L2: [-2, -90], F: 0 },
+          { P: [80, Y(41)], T: 93, Hd: -6, A: [94, 92], HA2: [122, Y(3)], eb2: 1, L: [0, -90], L2: [-90, -90], F: 0 }],
+      props: () => mat },
+    hollowhold: { view: 'side', seq: [0, 1], hold: [.8, .8],
+      f: [{ P: [100, Y(9)], T: -104, Hd: -12, A: [252, 252], A2: [252, 252], L: [97, 97], L2: [97, 97], F: -30 },
+          { P: [100, Y(9)], T: -106, Hd: -12, A: [254, 254], A2: [254, 254], L: [98, 98], L2: [98, 98], F: -30 }],
+      props: () => mat },
+    flutter: { view: 'side', seq: [0, 1], hold: [.04, .04], seg: .36,
+      f: [{ P: [104, Y(9)], T: -96, Hd: -8, A: [86, 90], A2: [86, 90], L: [100, 100], L2: [90, 90], F: -30 },
+          { P: [104, Y(9)], T: -96, Hd: -8, A: [86, 90], A2: [86, 90], L: [90, 90], L2: [100, 100], F: -30 }],
+      props: () => mat },
+    toetouch: { view: 'side', seq: [0, 1], hold: [.15, .3],
+      f: [{ P: [110, Y(9)], T: -90, Hd: 0, A: [180, 180], A2: [180, 180], L: [180, 180], L2: [180, 180], F: 70 },
+          { P: [110, Y(9)], T: -126, Hd: -18, HA: [108, Y(76)], eb: 1, L: [180, 180], L2: [180, 180], F: 70 }],
+      props: () => mat },
+    shouldertap: { view: 'side', seq: [0, 1, 0, 2], hold: [.1, .2, .1, .2],
+      f: [{ P: [80, Y(44)], T: 100, Hd: 10, HA: [124, Y(3)], eb: 1, HA2: [122, Y(3)], L: [-55, -55], L2: [-53, -53], F: -10 },
+          { P: [80, Y(45)], T: 100, Hd: 10, HA: [120, Y(48)], eb: 1, HA2: [122, Y(3)], L: [-55, -55], L2: [-53, -53], F: -10 },
+          { P: [80, Y(45)], T: 100, Hd: 10, HA: [124, Y(3)], eb: 1, HA2: [118, Y(48)], eb2: 1, L: [-55, -55], L2: [-53, -53], F: -10 }],
+      props: () => mat },
+    vups: { view: 'side', seq: [0, 1], hold: [.2, .3], seg: 1.35,
+      f: [{ P: [100, Y(9)], T: -92, Hd: 0, A: [262, 262], A2: [262, 262], L: [92, 92], L2: [92, 92], F: -30 },
+          { P: [100, Y(9)], T: -142, Hd: -18, HA: [136, Y(66)], eb: 1, L: [132, 132], L2: [132, 132], F: -30 }],
+      props: () => mat },
+    superman: { view: 'side', seq: [0, 1], hold: [.25, .5], tf: { s: .84 },
+      f: [{ P: [78, Y(8)], T: 90, Hd: 10, A: [90, 90], A2: [90, 90], L: [-90, -90], L2: [-90, -90], F: 0 },
+          { P: [78, Y(8)], T: 109, Hd: -6, A: [108, 108], A2: [108, 108], L: [-106, -106], L2: [-106, -106], F: 0 }],
+      props: () => mat },
+
+    /* Rücken, Brust, Schultern, Arme */
+    dbrow: { view: 'side', seq: [0, 1], hold: [.25, .4],
+      f: [{ P: [78, Y(68)], T: 100, Hd: 10, LA: [104, Y(3)], LA2: [64, Y(3)], HA2: [134, Y(54)], eb2: 1, A: [0, 0] },
+          { P: [78, Y(68)], T: 100, Hd: 10, LA: [104, Y(3)], LA2: [64, Y(3)], HA2: [134, Y(54)], eb2: 1, HA: [106, Y(66)], eb: 1 }],
+      props: k => bench(116, Y(50), 60) + db([H(k)[0], H(k)[1] + 1], 90) },
+    bentrow: { view: 'side', seq: [0, 1], hold: [.25, .4],
+      f: [{ P: [84, Y(68)], T: 116, Hd: 12, LA: [100, Y(3)], LA2: [96, Y(3)], A: [0, 0], A2: [0, 0] },
+          { P: [84, Y(68)], T: 116, Hd: 12, LA: [100, Y(3)], LA2: [96, Y(3)], HA: [104, Y(60)], eb: 1, HA2: [104, Y(60)], eb2: 1 }],
+      props: () => '', over: k => barSide(H(k)) },
+    shoulderpress: { view: 'front', seq: [0, 1], hold: [.3, .3], tf: { s: .88 },
+      f: [{ hy: Y(73), ank: [12, Y(2)], elb: [28, 6], hand: [26, -16] }, { hy: Y(73), ank: [12, Y(2)], elb: [22, -20], hand: [14, -42] }],
+      props: () => '', over: f => f.arms.map(a => db(a[2], 0)).join('') },
+    lateralraise: { view: 'front', seq: [0, 1], hold: [.3, .35],
+      f: [{ hy: Y(73), ank: [12, Y(2)], elb: [18, 23], hand: [20, 46] }, { hy: Y(73), ank: [12, Y(2)], elb: [38, 4], hand: [58, 6] }],
+      props: () => '', over: f => f.arms.map(a => db(a[2], 90)).join('') },
+    frontraise: { view: 'side', seq: [0, 1], hold: [.3, .35],
+      f: [{ ...STAND, A: [6, 4], A2: [2, 2] }, { ...STAND, A: [90, 88], A2: [2, 2] }],
+      props: () => '', over: k => db(H(k), 90) },
+    reversefly: { view: 'front', seq: [0, 1], hold: [.3, .4],
+      f: [{ hy: Y(62), knee: [12, 10], ank: [14, Y(3)], elb: [16, 6], hand: [6, 8] }, { hy: Y(62), knee: [12, 10], ank: [14, Y(3)], elb: [36, 2], hand: [56, 4] }],
+      props: () => `<rect x="70" y="${Y(64)}" width="60" height="10" rx="5" fill="${C.prop}"/><path d="M100 ${Y(54)}V${G}" stroke="${C.propD}" stroke-width="5"/><rect x="88" y="${Y(120)}" width="24" height="54" rx="8" fill="${C.prop}"/>`,
+      over: f => f.arms.map(a => `<rect x="${(a[2][0] - 3).toFixed(1)}" y="${(a[2][1] - 8).toFixed(1)}" width="6" height="16" rx="3" fill="${C.propD}"/>`).join('') },
+    curl: { view: 'side', seq: [0, 1], hold: [.25, .35],
+      f: [{ ...STAND, A: [4, 2], A2: [-2, -2] }, { ...STAND, A: [6, 156], A2: [-2, -2] }],
+      props: () => '', over: k => db(H(k), 90) },
+    tricepspush: { view: 'side', seq: [0, 1], hold: [.25, .35],
+      f: [{ P: [92, Y(73)], T: 170, Hd: 4, LA: [100, Y(3)], LA2: [94, Y(3)], A: [10, 128], A2: [10, 128] },
+          { P: [92, Y(73)], T: 170, Hd: 4, LA: [100, Y(3)], LA2: [94, Y(3)], A: [10, 6], A2: [10, 6] }],
+      props: k => tower(160) + cable([156, 18], H(k)) },
+    benchdip: { view: 'side', seq: [0, 1], hold: [.25, .3],
+      f: [{ P: [72, Y(52)], T: 182, Hd: 0, HA: [52, Y(48)], eb: 1, HA2: [50, Y(48)], LA: [138, Y(3)], kb: -1, LA2: [136, Y(3)] },
+          { P: [72, Y(30)], T: 180, Hd: 0, HA: [52, Y(48)], eb: 1, HA2: [50, Y(48)], LA: [138, Y(3)], kb: -1, LA2: [136, Y(3)] }],
+      props: () => bench(20, Y(46), 40) },
+    kneepushup: { view: 'side', seq: [0, 1], hold: [.2, .25],
+      f: [{ P: [82, Y(30)], T: 102, Hd: 8, HA: [126, Y(3)], eb: 1, HA2: [124, Y(3)], L: [-50, -140], L2: [-50, -140], F: 0 },
+          { P: [84, Y(18)], T: 95, Hd: 8, HA: [126, Y(3)], eb: 1, HA2: [124, Y(3)], L: [-68, -140], L2: [-68, -140], F: 0 }],
+      props: () => mat },
+    pushup: { view: 'side', seq: [0, 1], hold: [.2, .25],
+      f: [{ P: [80, Y(31)], ST: [124, Y(48)], Hd: 6, HA: [124, Y(3)], eb: 1, HA2: [122, Y(3)], L: [-67.5, -67.5], L2: [-67.5, -67.5], F: 0 },
+          { P: [85, Y(13)], ST: [130, Y(18)], Hd: 6, HA: [124, Y(3)], eb: 1, HA2: [122, Y(3)], L: [-82.6, -82.6], L2: [-82.6, -82.6], F: 0 }],
+      props: () => mat },
+    chestpress: { view: 'side', seq: [0, 1], hold: [.25, .35],
+      f: [{ P: [70, Y(56)], T: 186, Hd: 0, L: [90, 2], L2: [88, 4], HA: [84, Y(88)], eb: 1, HA2: [82, Y(88)], F: 0 },
+          { P: [70, Y(56)], T: 186, Hd: 0, L: [90, 2], L2: [88, 4], HA: [112, Y(90)], eb: 1, HA2: [110, Y(90)], F: 0 }],
+      props: k => seatSide(48, Y(54), 40) + `<path d="M52 ${Y(54)}L46 ${Y(116)}" stroke="${C.prop}" stroke-width="8" stroke-linecap="round"/>` + `<rect x="${(H(k)[0] - 3).toFixed(1)}" y="${(H(k)[1] - 9).toFixed(1)}" width="6" height="18" rx="3" fill="${C.propD}"/>` },
+    ohext: { view: 'side', seq: [0, 1], hold: [.25, .35], tf: { s: .86 },
+      f: [{ ...STAND, A: [172, -14], A2: [170, -16] }, { ...STAND, A: [172, -184], A2: [170, -186] }],
+      props: () => '', over: k => db([H(k)[0], H(k)[1] - 1], 90) },
+    backext: { view: 'side', seq: [0, 1], hold: [.25, .4],
+      f: [{ P: [96, Y(66)], T: 22, Hd: 6, L: [-56, -56], L2: [-56, -56], HA: [118, Y(54)], eb: 1, F: 20 },
+          { P: [96, Y(66)], T: 124, Hd: 0, L: [-56, -56], L2: [-56, -56], HA: [118, Y(88)], eb: 1, F: 20 }],
+      props: k => `<path d="M${(k.P[0] - 8).toFixed(1)} ${(k.P[1] + 8).toFixed(1)}L${(k.P[0] + 6).toFixed(1)} ${(k.P[1] - 4).toFixed(1)}" stroke="${C.propD}" stroke-width="8" stroke-linecap="round"/><path d="M${(k.P[0] - 2).toFixed(1)} ${(k.P[1] + 6).toFixed(1)}L60 ${G}" stroke="${C.prop}" stroke-width="5"/>` + pad([k.l1[2][0] + 2, k.l1[2][1] + 4], 4.5) },
+
+    /* Ganzkörper */
+    jumpingjack: { view: 'front', seq: [0, 1], hold: [.05, .05], seg: .38, tf: { s: .88 },
+      f: [{ hy: Y(73), ank: [10, Y(2)], elb: [18, 22], hand: [18, 46] }, { hy: Y(76), ank: [30, Y(4)], elb: [30, -14], hand: [26, -38], kOut: 1 }],
+      props: () => '' },
+    squatjump: { view: 'side', seq: [0, 1, 2], hold: [.15, .02, .1], seg: .55, tf: { s: .86 },
+      f: [{ ...STAND, A: [6, 3], A2: [-2, -1] }, { P: [80, Y(46)], T: 150, Hd: -14, LA: [100, Y(3)], LA2: [96, Y(3)], A: [-30, -20], A2: [-30, -20] },
+          { P: [96, Y(86)], T: 180, Hd: 0, LA: [98, Y(16)], LA2: [94, Y(16)], A: [150, 160], A2: [150, 160], F: -30 }],
+      props: () => '' }
+  });
+
+
+  /* Gleiche Methode je Gliedmaße in beiden Schlüsselbildern: sonst Vorwärtskinematik in Zielpunkte umrechnen */
+  const LIMBS = [['A', 'HA', 'eb', 'a1', 'ua', 'fa'], ['A2', 'HA2', 'eb2', 'a2', 'ua', 'fa'], ['L', 'LA', 'kb', 'l1', 'th', 'sh'], ['L2', 'LA2', 'kb2', 'l2', 'th', 'sh']];
+  const usesIK = (po, i) => i === 0 ? !!po.HA : i === 1 ? !!(po.HA2 || (!po.A2 && po.HA)) : i === 2 ? !!po.LA : !!(po.LA2 || (!po.L2 && po.LA));
+  function norm(po) {
+    const o = { ...po };
+    if (!o.A2 && !o.HA2) { if (o.HA) { o.HA2 = o.HA; o.eb2 = o.eb2 ?? o.eb; } else if (o.A) o.A2 = o.A; }
+    if (!o.L2 && !o.LA2) { if (o.LA) { o.LA2 = o.LA; o.kb2 = o.kb2 ?? o.kb; } else if (o.L) o.L2 = o.L; }
+    if (o.HA && o.eb === undefined) o.eb = 1; if (o.HA2 && o.eb2 === undefined) o.eb2 = o.eb ?? 1;
+    if (o.LA && o.kb === undefined) o.kb = -1; if (o.LA2 && o.kb2 === undefined) o.kb2 = o.kb ?? -1;
+    return o;
+  }
+  function toIK(po, i, other) {
+    const [fk, ikk, sg, part, l1, l2] = LIMBS[i], ch = side(po)[part], o = { ...po };
+    const e1 = ik(ch[0], ch[2], LEN[l1], LEN[l2], 1)[0], e2 = ik(ch[0], ch[2], LEN[l1], LEN[l2], -1)[0];
+    const d1 = Math.hypot(e1[0] - ch[1][0], e1[1] - ch[1][1]), d2 = Math.hypot(e2[0] - ch[1][0], e2[1] - ch[1][1]);
+    o[ikk] = ch[2]; o[sg] = Math.abs(d1 - d2) < 4 && other[sg] !== undefined ? other[sg] : d1 <= d2 ? 1 : -1;
+    delete o[fk]; return o;
+  }
+  const DEF = { cx: 100, sx: 0, tShort: 1, Hd: 0, F: 0, kOut: 1, eOut: 1 };
+  function blendSafe(spec, p, q, t) {
+    if (spec.view !== 'front') { p = norm(p); q = norm(q); for (let i = 0; i < 4; i++) { const a = usesIK(p, i), b = usesIK(q, i); if (a !== b) { if (!a) p = toIK(p, i, q); else q = toIK(q, i, p); } } }
+    const p2 = { ...p }, q2 = { ...q };
+    for (const k in DEF) { if (p2[k] === undefined && q2[k] !== undefined) p2[k] = DEF[k]; if (q2[k] === undefined && p2[k] !== undefined) q2[k] = DEF[k]; }
+    return blend(p2, q2, t);
+  }
   function frameAt(spec, time) {
-    const seq = spec.seq, n = seq.length, seg = 1.05;
+    const seq = spec.seq, n = seq.length, seg = spec.seg || 1.05;
     const holds = spec.hold || seq.map(() => .2);
     const total = seq.reduce((s, _, i) => s + seg + holds[i], 0);
     let t = time % total;
     for (let i = 0; i < n; i++) {
       if (t < holds[i]) return spec.f[seq[i]];
       t -= holds[i];
-      if (t < seg) return blend(spec.f[seq[i]], spec.f[seq[(i + 1) % n]], eio(t / seg));
+      if (t < seg) return blendSafe(spec, spec.f[seq[i]], spec.f[seq[(i + 1) % n]], eio(t / seg));
       t -= seg;
     }
     return spec.f[seq[0]];
   }
+  const tfStr = tf => `translate(${tf.dx || 0} ${tf.dy || 0}) rotate(${tf.rot || 0} ${tf.px || 100} ${tf.py || 150}) translate(100 150) scale(${tf.s || 1}) translate(-100 -150)`;
+  function tfPt(tf, p) {
+    if (!tf) return p;
+    const s = tf.s || 1; let x = 100 + (p[0] - 100) * s, y = 150 + (p[1] - 150) * s;
+    const a = (tf.rot || 0) * D, px = tf.px || 100, py = tf.py || 150, c = Math.cos(a), n = Math.sin(a);
+    const rx = px + (x - px) * c - (y - py) * n, ry = py + (x - px) * n + (y - py) * c;
+    return [rx + (tf.dx || 0), ry + (tf.dy || 0)];
+  }
   function svgFor(id, time = 0) {
     const spec = LIB[id]; if (!spec) return '';
     const po = frameAt(spec, time);
-    if (spec.view === 'front') { const f = front(po); return ground + spec.props(f) + drawFront(f) + (spec.over ? spec.over(f) : ''); }
-    const k = side(po);
-    return ground + spec.props(k) + drawSide(k);
+    const g = spec.view === 'front' ? front(po) : side(po);
+    const body = (spec.props ? spec.props(g) : '') + (spec.view === 'front' ? drawFront(g) : drawSide(g)) + (spec.over ? spec.over(g) : '');
+    return ground + (spec.under || '') + (spec.tf ? `<g transform="${tfStr(spec.tf)}">${body}</g>` : body);
   }
 
   /* Abspieler: eine Schleife für alle sichtbaren Figuren */
@@ -1906,7 +2493,15 @@ const Figure = (() => {
     live.add(o); if (io) io.observe(svg);
     if (!raf) raf = requestAnimationFrame(loop);
   }
-  return { mount, svgFor, LIB };
+  function cycle(id) { const s = LIB[id]; return s.seq.reduce((a, _, i) => a + (s.seg || 1.05) + (s.hold ? s.hold[i] : .2), 0); }
+  function geom(id, time = 0) {
+    const spec = LIB[id], po = frameAt(spec, time);
+    const T = p => tfPt(spec.tf, p), TL = l => l.map(T);
+    if (spec.view === 'front') { const f = front(po); return { view: 'front', tf: !!spec.tf, P: T([f.cx, f.hy]), s: spec.tf ? spec.tf.s || 1 : 1, head: T(f.Hc), S: T(f.S), arms: f.arms.map(TL), legs: f.legs.map(TL) }; }
+    const k = side(po); return { view: 'side', tf: !!spec.tf, ab: !!po.ab, s: spec.tf ? spec.tf.s || 1 : 1, head: T(k.Hc), S: T(k.S), P: T(k.P), arms: [k.a1, k.a2].map(TL), legs: [k.l1, k.l2].map(TL) };
+  }
+  function propsFor(id, time = 0) { const spec = LIB[id], po = frameAt(spec, time), g = spec.view === 'front' ? front(po) : side(po); return (spec.props ? spec.props(g) : '') + (spec.over ? spec.over(g) : ''); }
+  return { mount, svgFor, LIB, geom, cycle, propsFor };
 })();
 
 /* Bloom: Muskelkarte vorne und hinten */
@@ -1927,7 +2522,7 @@ const Muscles = (() => {
     pair('quads', F, 12.5, 146, 8, 24) + pair('adductors', F, 4.5, 134, 3.4, 13);
   const back = `<path data-m="traps" d="M${BK} 32 L${BK + 19} 45 L${BK} 72 L${BK - 19} 45 Z"/>` + pair('reardelt', BK, 24, 47, 6, 7) +
     pair('lats', BK, 14, 76, 8.5, 17, -10) + E('midback', BK, 58, 9, 9) + pair('lowback', BK, 6, 99, 4.5, 9) +
-    pair('glutemed', BK, 17, 112, 6.5, 6.5) + pair('glutes', BK, 10, 125, 10.5, 10.5) + pair('hams', BK, 11.5, 156, 7.5, 22) + pair('calves', BK, 11, 197, 6, 13);
+    pair('glutemed', BK, 17, 112, 6.5, 6.5) + pair('glutes', BK, 10, 125, 10.5, 10.5) + pair('hams', BK, 11.5, 156, 7.5, 22) + pair('calves', BK, 11, 197, 6, 13) + pair('triceps', BK, 29.5, 66, 4.8, 10, 6) + pair('sidedelt', BK, 27.5, 42, 4.5, 5);
   function svg(prim = [], sec = []) {
     return `<svg class="musclemap" viewBox="0 0 240 232" role="img" aria-label="Muskelkarte">
       <g fill="#ECE3EF" stroke="#ECE3EF">${body(F)}${body(BK)}</g>
@@ -2483,7 +3078,7 @@ function heroPanel() {
 }
 function renderGarden() {
   const el = $('#s-garten');
-  const st = S(), stats = Store.stats(), wi = Store.weekInfo(), rec = Store.recommend(), wk = DATA.WORKOUTS[rec.wid];
+  const st = S(), stats = Store.stats(), wi = Store.weekInfo(), rec = Store.recommend(), wk = Store.plan(rec.wid);
   const wilt = Store.wiltNow(), streak = Store.streaks();
   const pl = Store.activePlant(), ps = Store.plantStage(pl);
   if (!el.dataset.built) {
@@ -2513,13 +3108,13 @@ function renderGarden() {
   const last = Store.sessions().slice(-1)[0];
   $('#gardenRest').innerHTML = `${thirst}
     <div class="card"><div class="row between"><div><h3>Diese Woche</h3><p class="small muted">${goalTxt}</p></div>${weekDrops(wi)}</div></div>
-    <div class="wcard ${wk.color}"><div class="small muted" style="font-weight:700">Heute empfohlen</div><h2 style="margin-top:4px">${wk.name}${wk.variant ? ` <span class="tag">${wk.variant}</span>` : ''}</h2>
+    <div class="wcard ${wk.color}"><div class="small muted" style="font-weight:700">Heute empfohlen</div><h2 style="margin-top:4px">${esc(wk.name)}${wk.variant ? ` <span class="tag">${esc(wk.variant)}</span>` : ''}</h2>
       <p class="small muted" style="margin-top:4px">${rec.reason}${wk.note ? ' ' + wk.note + '.' : ''}</p>
-      <ul class="exl">${wk.ex.slice(0, 4).map(id => `<li><span>${esc(Store.exName(id))}</span><span class="muted num">${DATA.EX[id].sets} × ${DATA.EX[id].reps}</span></li>`).join('')}${wk.ex.length > 4 ? `<li><span class="muted">und ${wk.ex.length - 4} weitere${wk.abs ? ' plus Abs Zirkel' : ''}</span><span></span></li>` : ''}</ul>
+      <ul class="exl">${wk.ex.slice(0, 4).map(x => `<li><span>${esc(Store.exName(x.id))}</span><span class="muted num">${x.sets} × ${exLabel(x.id)}</span></li>`).join('')}${wk.ex.length > 4 ? `<li><span class="muted">und ${wk.ex.length - 4} weitere${wk.abs ? ' plus Abs Zirkel' : ''}</span><span></span></li>` : ''}</ul>
       <div class="row"><button class="btn grow" data-start="${wk.id}">${ic('play', 'sm')} Training starten</button><button class="btn white" data-go="training" aria-label="Alle Trainings">${ic('chevR', 'sm')}</button></div></div>
-    ${st.run ? `<div class="card lav"><div class="row between"><div><h3>Training läuft noch</h3><p class="small muted">${DATA.WORKOUTS[st.run.wid].name}, begonnen um ${new Date(st.run.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</p></div><button class="btn sm" id="resume">Weiter</button></div></div>` : ''}
+    ${st.run ? `<div class="card lav"><div class="row between"><div><h3>Training läuft noch</h3><p class="small muted">${esc(Store.planName(st.run))}, begonnen um ${new Date(st.run.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}</p></div><button class="btn sm" id="resume">Weiter</button></div></div>` : ''}
     ${prachtCard}
-    ${last ? `<div class="card soft"><div class="row between"><div><div class="small muted" style="font-weight:700">Zuletzt</div><h3 style="margin-top:2px">${DATA.WORKOUTS[last.wid].name}</h3><p class="small muted">${fdate(last.end, { weekday: 'long', day: 'numeric', month: 'long' })} · ${fmin((last.end - last.start) / 1000)}${last.prs && last.prs.length ? ` · ${last.prs.length} Bestwert${last.prs.length > 1 ? 'e' : ''}` : ''}</p></div><button class="iconbtn bg" data-sess="${last.id}" aria-label="Details">${ic('chevR')}</button></div></div>` : ''}
+    ${last ? `<div class="card soft"><div class="row between"><div><div class="small muted" style="font-weight:700">Zuletzt</div><h3 style="margin-top:2px">${esc(Store.planName(last))}</h3><p class="small muted">${fdate(last.end, { weekday: 'long', day: 'numeric', month: 'long' })} · ${fmin((last.end - last.start) / 1000)}${last.prs && last.prs.length ? ` · ${last.prs.length} Bestwert${last.prs.length > 1 ? 'e' : ''}` : ''}</p></div><button class="iconbtn bg" data-sess="${last.id}" aria-label="Details">${ic('chevR')}</button></div></div>` : ''}
     <div class="card"><div class="row between"><h3>Fensterbank</h3><div class="row"><button class="btn sm soft" id="decoBtn">${ic('sparkle', 'sm')} Deko</button><button class="btn sm soft" id="potBtn">${ic('pot', 'sm')} Topf</button></div></div>
       ${others.length ? `<p class="small muted" style="margin:4px 0 10px">Deine anderen Pflanzen</p><div class="potgrid">${others.map(p => `<button class="potopt" data-plant="${p.id}"><svg class="mini" data-seed="${p.seed}"></svg>${p.name ? esc(p.name) : 'Pflanze ' + p.id}</button>`).join('')}</div>` : `<p class="small muted" style="margin-top:4px">Mit Sonnenlicht aus dem Abs Zirkel schaltest du Deko frei. Neue Topfdesigns gibt es für Meilensteine.</p>`}
     </div>
@@ -2611,63 +3206,191 @@ async function runPending() {
 const STAGE_TXT = ['Eine kleine Knospe bricht durch die Erde.', 'Zwei Keimblätter öffnen sich.', 'Die ersten echten Blätter sind da.', 'Sie wird zur kleinen Jungpflanze.', 'Neue Triebe wachsen aus der Mitte.', 'Blätter in Mint und Lavendel.', 'Deine Pflanze wird richtig buschig.', 'Groß und kräftig, mit eigenen Ästen.', 'Die ersten Knospen zeigen sich.', 'Die erste Blüte öffnet sich.', 'Sie steht in voller Blüte.', 'Eine Prachtpflanze. Genau wie deine Ausdauer.'];
 
 /* ---------- Training ---------- */
+const PCOL = { peach: 'var(--peach)', mint: 'var(--mint)', lav: '#B9A3D6', sky: '#9DC4E3' };
+function exLabel(id) { const e = DATA.EX[id]; return e.time ? `${e.time} s` : `${e.reps}${e.perSide ? ' je Seite' : ''}`; }
 function estMin(wid) {
-  const w = DATA.WORKOUTS[wid]; let s = 0;
-  w.ex.forEach(id => { const e = DATA.EX[id]; s += e.sets * ((e.perSide ? 70 : 40) + e.rest); });
+  const w = Store.plan(wid); let s = 0;
+  w.ex.forEach(x => { const e = DATA.EX[x.id]; if (!e) return; const work = e.time ? e.time * (e.perSide ? 2 : 1) + 15 : (e.perSide ? 70 : 40); s += x.sets * (work + (e.rest || 60)); });
   if (w.abs) s += 270 + 60;
-  return Math.round(s / 60 / 5) * 5;
+  return Math.max(5, Math.round(s / 60 / 5) * 5);
 }
 function weekStrip() {
-  const ws = Store.weekStart(Date.now()), today = Store.dkey(Date.now()), list = Store.sessions();
+  const ws = Store.weekStart(Date.now()), today = Store.dkey(Date.now()), list = Store.sessions().filter(Store.counts);
   return `<div class="row" style="justify-content:space-between">${Array.from({ length: 7 }, (_, i) => {
     const d = new Date(ws); d.setDate(d.getDate() + i); const k = Store.dkey(d);
     const s = list.filter(x => Store.dkey(x.end) === k).pop();
-    const col = s ? (s.wid === 'LA' ? 'var(--peach)' : s.wid === 'LB' ? 'var(--mint)' : '#B9A3D6') : '#fff';
+    const col = s ? (PCOL[Store.plan(s.wid).color] || '#B9A3D6') : '#fff';
     return `<div style="text-align:center;flex:1"><div class="small muted" style="font-weight:700">${DOW[d.getDay()]}</div><div style="margin:4px auto 0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:${col};${k === today ? 'box-shadow:inset 0 0 0 2px var(--ink);' : 'box-shadow:0 1px 0 var(--line);'}font-weight:800;font-size:14px">${s ? ic('drop', 'sm') : d.getDate()}</div></div>`;
   }).join('')}</div>`;
 }
+function planCard(id, rec) {
+  const w = Store.plan(id);
+  const n = w.ex.length + (w.abs ? 1 : 0);
+  return `<div class="wcard ${w.color || 'lav'}">
+    <div class="row" style="gap:10px;align-items:center"><span class="picon">${ic(w.icon || 'dumbbell')}</span><div class="grow">${rec && rec.wid === id ? '<span class="tag peach" style="margin-bottom:4px">Empfohlen</span>' : ''}<h2>${esc(w.name)}${w.variant ? ` <span class="tag">${esc(w.variant)}</span>` : ''}</h2>
+    <p class="small muted" style="margin-top:2px">${n} ${n === 1 ? 'Übung' : 'Übungen'} · etwa ${estMin(id)} min${w.note ? ' · ' + esc(w.note) : ''}</p></div>
+    <button class="iconbtn" data-edit="${id}" aria-label="${esc(w.name)} bearbeiten">${ic('edit')}</button></div>
+    <ul class="exl">${w.ex.map(x => { const e = DATA.EX[x.id]; if (!e) return ''; const cw = Store.curWeight(x.id); return `<li><button class="row" data-ex="${x.id}" style="text-align:left;gap:6px">${esc(Store.exName(x.id))}${e.key ? ' <span class="tag">wichtig</span>' : ''}</button><span class="muted num">${x.sets} × ${exLabel(x.id)}${cw && !e.bw && !e.time ? ' · ' + kg(cw) : ''}</span></li>`; }).join('')}
+    ${w.abs ? `<li><button class="row" data-abs style="text-align:left">Abs Zirkel</button><span class="muted">9 × 30 s ohne Pause</span></li>` : ''}</ul>
+    ${n < 3 ? `<p class="small" style="margin:-4px 0 10px;color:#8A4A32">Mindestens 3 Übungen, damit deine Pflanze Wasser bekommt.</p>` : ''}
+    <button class="btn block" data-start="${id}">${ic('play', 'sm')} Starten</button></div>`;
+}
 function renderTraining() {
-  const el = $('#s-training'), rec = Store.recommend(), wi = Store.weekInfo();
-  const card = id => {
-    const w = DATA.WORKOUTS[id];
-    return `<div class="wcard ${w.color}">${rec.wid === id ? '<span class="tag peach rec">Empfohlen</span>' : ''}
-      <h2>${w.name}${w.variant ? ` <span class="tag">${w.variant}</span>` : ''}</h2>
-      <p class="small muted" style="margin-top:4px">${w.note ? w.note + ' · ' : ''}etwa ${estMin(id)} min</p>
-      <ul class="exl">${w.ex.map(x => { const e = DATA.EX[x]; const cw = Store.curWeight(x); return `<li><button class="row" data-ex="${x}" style="text-align:left;gap:6px">${esc(Store.exName(x))}${e.key ? ' <span class="tag">wichtig</span>' : ''}</button><span class="muted num">${e.sets} × ${e.reps}${e.perSide ? ' je Seite' : ''}${cw ? ' · ' + kg(cw) : ''}</span></li>`; }).join('')}
-      ${w.abs ? `<li><button class="row" data-abs style="text-align:left">Abs Zirkel</button><span class="muted">9 × 30 s ohne Pause</span></li>` : ''}</ul>
-      <button class="btn block" data-start="${id}">${ic('play', 'sm')} Starten</button></div>`;
-  };
-  const group = (g, t) => `<h3 style="margin:18px 2px 10px">${t}</h3><div class="exgrid">${Object.values(DATA.EX).filter(e => e.group === g).map(e => `<button class="extile" data-ex="${e.id}"><svg class="fig" data-fig="${e.id}"></svg><div class="t">${esc(Store.exName(e.id))}</div><div class="s">${e.time ? e.time + ' s' : `${e.sets} × ${e.reps}${e.perSide ? ' je Seite' : ''}`}${S().guides[e.id] ? ' · gelesen' : ''}</div></button>`).join('')}</div>`;
+  const el = $('#s-training'), rec = Store.recommend(), wi = Store.weekInfo(), plans = S().plans;
+  const order = [rec.wid, ...plans.map(p => p.id).filter(x => x !== rec.wid)].filter(id => plans.some(p => p.id === id));
   el.innerHTML = `<div class="top"><div><h1>Training</h1><div class="sub">${wi.count >= 3 ? 'Wochenziel geschafft' : `Noch ${3 - wi.count} ${3 - wi.count === 1 ? 'Einheit' : 'Einheiten'} bis zum Wochenziel`}</div></div></div>
-    <div class="card" style="margin-bottom:12px">${weekStrip()}<p class="small muted" style="margin-top:10px">Plan: 2× Beine & Po mit Abs, 1× Arme & Rücken. Die Tage wählst du frei.</p></div>
-    <div class="stack">${[rec.wid, ...['LA', 'LB', 'AR'].filter(x => x !== rec.wid)].map(card).join('')}</div>
-    <div id="lib">${group('legs', 'Beine & Po')}${group('abs', 'Abs Zirkel')}${group('upper', 'Arme & Rücken')}</div>
-    <button class="btn ghost block" id="upperHint" style="margin-top:16px">${ic('info', 'sm')} Hinweis zum Oberkörper</button>`;
+    <div class="card" style="margin-bottom:12px">${weekStrip()}<p class="small muted" style="margin-top:10px">Drei Einheiten pro Woche, die Tage wählst du frei. Gegossen wird ab 3 geschafften Übungen, einmal pro Tag.</p></div>
+    <div class="row between" style="margin:16px 2px 10px"><h3>Deine Pläne</h3><button class="btn sm soft" id="newPlan">${ic('plus', 'sm')} Neuer Plan</button></div>
+    <div class="stack">${order.map(id => planCard(id, rec)).join('')}</div>
+    <h3 style="margin:22px 2px 10px">Übungsbibliothek</h3>
+    <div id="libHost"></div>`;
   $$('[data-start]', el).forEach(b => b.onclick = () => startWorkout(b.dataset.start));
-  $$('[data-ex]', el).forEach(b => b.onclick = () => exerciseSheet(b.dataset.ex));
+  $$('[data-edit]', el).forEach(b => b.onclick = () => planEditor(b.dataset.edit));
+  $$('.wcard [data-ex]', el).forEach(b => b.onclick = () => exerciseSheet(b.dataset.ex));
   $$('[data-abs]', el).forEach(b => b.onclick = () => exerciseSheet('cycleR'));
-  $$('svg[data-fig]', el).forEach((s, i) => Figure.mount(s, s.dataset.fig, { off: i * .37 }));
-  $('#upperHint').onclick = () => wissenSheet('upper');
+  $('#newPlan').onclick = () => newPlanSheet();
+  exBrowser($('#libHost'), { mode: 'browse' });
+}
+
+/* Übungsauswahl: Suche, Kategorien, Raster mit Figur. mode 'browse' öffnet Anleitungen, 'pick' wählt aus */
+const norm = s => String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9 ]/g, ' ');
+function exBrowser(host, opt) {
+  const st = { q: '', cat: 'all', home: false, sel: opt.sel || new Set() };
+  const pool = Object.values(DATA.EX).filter(e => opt.mode === 'browse' || !DATA.ABS.includes(e.id) || e.id === 'cycleR');
+  host.innerHTML = `<div class="exsearch"><span class="exs-ic">${ic('search', 'sm')}</span><input type="search" placeholder="Übung suchen, zum Beispiel Po, Bank, Plank" aria-label="Übung suchen" enterkeyhint="search"></div>
+    <div class="chips" style="margin:10px 0 4px"><button class="chip on" data-cat="all">Alle</button>${DATA.CATS.map(([k, t]) => `<button class="chip" data-cat="${k}">${t}</button>`).join('')}${opt.mode === 'browse' ? '' : ''}<button class="chip" data-cat="abs">Abs Zirkel</button><button class="chip" data-home>${ic('home', 'sm')} Ohne Geräte</button></div>
+    <div class="exgrid" data-grid></div><p class="small muted" data-empty hidden style="text-align:center;margin:18px 0">Keine Übung gefunden. Probier ein anderes Wort.</p>`;
+  const grid = $('[data-grid]', host);
+  function match(e) {
+    if (st.cat === 'abs') { if (!DATA.ABS.includes(e.id)) return false; }
+    else if (st.cat !== 'all' && e.cat !== st.cat) return false;
+    if (st.cat !== 'abs' && opt.mode === 'browse' && st.cat === 'all' && false) return false;
+    if (st.home && !(e.gear || []).some(g => g === 'none' || g === 'band')) return false;
+    if (!st.q) return true;
+    const hay = norm([Store.exName(e.id), e.name, e.sub, e.equip, (e.prim || []).map(m => DATA.MUSCLES[m]).join(' '), (DATA.CATS.find(c => c[0] === e.cat) || [])[1]].join(' '));
+    return norm(st.q).split(' ').filter(Boolean).every(w => hay.includes(w));
+  }
+  function draw() {
+    const list = (st.cat === 'abs' ? Object.values(DATA.EX).filter(e => DATA.ABS.includes(e.id)) : pool).filter(match);
+    grid.innerHTML = list.map(e => {
+      const on = st.sel.has(e.id), inAbs = DATA.ABS.includes(e.id);
+      return `<button class="extile ${on ? 'on' : ''}" data-pick="${e.id}" aria-pressed="${on}"><svg class="fig" data-fig="${e.id}"></svg>
+        ${opt.mode === 'pick' ? `<span class="pickmark" aria-hidden="true">${ic(on ? 'check' : 'plus', 'sm')}</span><span class="infob" data-info="${e.id}" role="button" aria-label="Anleitung ${esc(Store.exName(e.id))}">${ic('info', 'sm')}</span>` : ''}
+        <div class="t">${esc(Store.exName(e.id))}</div><div class="s">${inAbs && opt.mode === 'browse' ? '30 s im Zirkel' : `${e.sets} × ${exLabel(e.id)}`}${S().guides[e.id] && opt.mode === 'browse' ? ' · gelesen' : ''}</div></button>`;
+    }).join('');
+    $('[data-empty]', host).hidden = list.length > 0;
+    $$('svg[data-fig]', grid).forEach((s, i) => Figure.mount(s, s.dataset.fig, opt.mode === 'pick' ? { still: Figure.cycle(s.dataset.fig) * .55 } : { off: i * .37 }));
+    $$('[data-pick]', grid).forEach(b => b.onclick = ev => {
+      const id = b.dataset.pick;
+      if (ev.target.closest('[data-info]')) { exerciseSheet(id); return; }
+      if (opt.mode === 'browse') { exerciseSheet(id); return; }
+      if (DATA.ABS.includes(id)) { UI.toast('Abs Zirkel im Plan einschalten, die Übungen laufen dort automatisch'); return; }
+      if (st.sel.has(id)) st.sel.delete(id); else st.sel.add(id);
+      b.classList.toggle('on', st.sel.has(id)); b.setAttribute('aria-pressed', st.sel.has(id)); b.querySelector('.pickmark').innerHTML = ic(st.sel.has(id) ? 'check' : 'plus', 'sm');
+      FX.play('tap'); opt.onChange && opt.onChange(st.sel);
+    });
+  }
+  const inp = $('input', host); let tq = 0;
+  inp.oninput = () => { clearTimeout(tq); tq = setTimeout(() => { st.q = inp.value.trim(); draw(); }, 120); };
+  $$('[data-cat]', host).forEach(b => b.onclick = () => { st.cat = b.dataset.cat; $$('[data-cat]', host).forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('[data-home]', host).onclick = e => { st.home = !st.home; e.currentTarget.classList.toggle('on', st.home); draw(); };
+  draw();
+  return st;
+}
+function exercisePicker(selected, onDone) {
+  const sel = new Set(selected);
+  UI.sheet('Übungen auswählen', `<p class="muted small" style="margin-bottom:10px">Tippe Übungen an, um sie hinzuzufügen oder zu entfernen. Das i zeigt die Anleitung.</p><div id="pickHost"></div>
+    <div class="stickyfoot"><button class="btn block" data-done>${ic('check', 'sm')} <span data-cnt>${sel.size} ausgewählt</span> · Übernehmen</button></div>`, {
+    mount: (b, close) => {
+      exBrowser($('#pickHost', b), { mode: 'pick', sel, onChange: s => { $('[data-cnt]', b).textContent = `${s.size} ausgewählt`; } });
+      $('[data-done]', b).onclick = () => { onDone([...sel]); close(); };
+    }
+  });
+}
+
+/* Plan anlegen und bearbeiten */
+function newPlanSheet() {
+  UI.sheet('Neuer Plan', `<p class="muted small" style="margin-bottom:10px">Starte leer oder mit einer Vorlage. Alles lässt sich danach anpassen.</p>
+    <div class="list"><button class="listrow" data-tpl=""><span class="ic-wrap">${ic('plus', 'sm')}</span><span class="grow"><span class="t" style="display:block">Leerer Plan</span><span class="s">Übungen selbst auswählen</span></span></button>
+    ${DATA.PRESETS.map((p, i) => `<button class="listrow" data-tpl="${i}"><span class="ic-wrap">${ic(p.icon, 'sm')}</span><span class="grow"><span class="t" style="display:block">${esc(p.name)}${p.variant ? ' ' + p.variant : ''}</span><span class="s">${p.ex.map(id => DATA.EX[id].name).slice(0, 4).join(', ')}${p.ex.length > 4 ? ' …' : ''}${p.abs ? ' + Abs Zirkel' : ''}</span></span></button>`).join('')}</div>`, {
+    mount: (b, close) => $$('[data-tpl]', b).forEach(x => x.onclick = () => {
+      const p = x.dataset.tpl === '' ? null : DATA.PRESETS[+x.dataset.tpl];
+      const draft = { id: 'p' + Date.now().toString(36), name: p ? p.name : '', variant: p ? (p.variant || '') : '', icon: p ? p.icon : 'flower', color: p ? p.color : 'lav', abs: p ? !!p.abs : false, ex: p ? p.ex.map(id => ({ id, sets: DATA.EX[id].sets })) : [], isNew: true };
+      close(); setTimeout(() => planEditor(null, draft), 280);
+    })
+  });
+}
+function planEditor(id, draft) {
+  const orig = id ? Store.plan(id) : null;
+  const d = draft || JSON.parse(JSON.stringify({ id: orig.id, name: orig.name, variant: orig.variant || '', note: orig.note || '', icon: orig.icon || 'dumbbell', color: orig.color || 'lav', abs: !!orig.abs, ex: orig.ex }));
+  let closeFn = null;
+  const html = () => `<label class="small muted" style="font-weight:700">Name</label>
+    <input type="text" id="pName" maxlength="28" placeholder="Zum Beispiel Po Tag" value="${esc(d.name)}" aria-label="Name des Plans" style="margin:4px 0 12px">
+    <div class="small muted" style="font-weight:700;margin-bottom:6px">Symbol</div>
+    <div class="iconpick">${DATA.PICONS.map(n => `<button class="${d.icon === n ? 'on' : ''}" data-icon="${n}" aria-label="Symbol ${n}" aria-pressed="${d.icon === n}">${ic(n)}</button>`).join('')}</div>
+    <div class="small muted" style="font-weight:700;margin:12px 0 6px">Farbe</div>
+    <div class="row" style="gap:10px">${Object.keys(PCOL).map(c => `<button class="colpick ${d.color === c ? 'on' : ''}" data-col="${c}" style="background:${PCOL[c]}" aria-label="Farbe ${c}" aria-pressed="${d.color === c}"></button>`).join('')}</div>
+    <div class="row between" style="margin:18px 0 8px"><h3>Übungen</h3><span class="small muted">${d.ex.length + (d.abs ? 1 : 0)} von mindestens 3</span></div>
+    <div class="list planlist">${d.ex.map((x, i) => `<div class="listrow" data-row="${i}"><svg class="fig mini" data-fig="${x.id}"></svg><span class="grow"><span class="t" style="display:block">${esc(Store.exName(x.id))}</span><span class="s">${exLabel(x.id)} pro Satz</span></span>
+      <div class="step small"><button data-sets="-1" aria-label="Weniger Sätze">${ic('minus', 'sm')}</button><span class="num">${x.sets}</span><button data-sets="1" aria-label="Mehr Sätze">${ic('plus', 'sm')}</button></div>
+      <div class="col"><button class="iconbtn sm" data-up ${i === 0 ? 'disabled' : ''} aria-label="Nach oben">${ic('chevL', 'sm')}</button><button class="iconbtn sm" data-dn ${i === d.ex.length - 1 ? 'disabled' : ''} aria-label="Nach unten">${ic('chevR', 'sm')}</button></div>
+      <button class="iconbtn sm" data-rm aria-label="Entfernen">${ic('x', 'sm')}</button></div>`).join('') || '<p class="small muted" style="padding:14px">Noch keine Übungen. Füg unten welche hinzu.</p>'}</div>
+    <button class="btn soft block" data-add style="margin-top:10px">${ic('plus', 'sm')} Übungen hinzufügen</button>
+    <div class="list" style="margin-top:14px"><button class="listrow" id="pAbs" role="switch" aria-checked="${d.abs}"><span class="ic-wrap">${ic('sun', 'sm')}</span><span class="grow"><span class="t" style="display:block">Abs Zirkel anhängen</span><span class="s">9 × 30 s, gibt Sonnenlicht und zählt als eine Übung</span></span><span class="toggle ${d.abs ? 'on' : ''}" aria-hidden="true"></span></button></div>
+    <div class="stickyfoot row" style="gap:10px">${id ? `<button class="btn white" data-del aria-label="Plan löschen">${ic('trash', 'sm')}</button><button class="btn white" data-dup aria-label="Plan kopieren">${ic('copy', 'sm')}</button>` : ''}<button class="btn grow" data-save>${ic('check', 'sm')} Speichern</button></div>`;
+  function wire(b) {
+    $('#pName', b).oninput = e => { d.name = e.target.value; };
+    $$('[data-icon]', b).forEach(x => x.onclick = () => { d.icon = x.dataset.icon; redraw(b); });
+    $$('[data-col]', b).forEach(x => x.onclick = () => { d.color = x.dataset.col; redraw(b); });
+    $$('[data-row]', b).forEach(r => {
+      const i = +r.dataset.row, x = d.ex[i];
+      r.querySelectorAll('[data-sets]').forEach(btn => btn.onclick = () => { x.sets = Math.min(6, Math.max(2, x.sets + +btn.dataset.sets)); FX.play('tap'); redraw(b); });
+      r.querySelector('[data-up]').onclick = () => { if (i > 0) { [d.ex[i - 1], d.ex[i]] = [d.ex[i], d.ex[i - 1]]; redraw(b); } };
+      r.querySelector('[data-dn]').onclick = () => { if (i < d.ex.length - 1) { [d.ex[i + 1], d.ex[i]] = [d.ex[i], d.ex[i + 1]]; redraw(b); } };
+      r.querySelector('[data-rm]').onclick = () => { d.ex.splice(i, 1); redraw(b); };
+    });
+    $$('svg[data-fig]', b).forEach(s => Figure.mount(s, s.dataset.fig, { still: Figure.cycle(s.dataset.fig) * .55 }));
+    $('[data-add]', b).onclick = () => exercisePicker(d.ex.map(x => x.id), ids => {
+      const keep = d.ex.filter(x => ids.includes(x.id)); ids.forEach(k => { if (!keep.some(x => x.id === k)) keep.push({ id: k, sets: Math.max(2, DATA.EX[k].sets || 3) }); });
+      d.ex = keep; redraw(b);
+    });
+    $('#pAbs', b).onclick = () => { d.abs = !d.abs; FX.play('tap'); redraw(b); };
+    $('[data-save]', b).onclick = () => {
+      d.name = (d.name || '').trim();
+      if (!d.name) { UI.toast('Gib deinem Plan einen Namen'); $('#pName', b).focus(); return; }
+      if (d.ex.length + (d.abs ? 1 : 0) < 3) { UI.toast('Mindestens 3 Übungen, sonst bekommt deine Pflanze kein Wasser'); return; }
+      Store.savePlan({ id: d.id, name: d.name.slice(0, 28), variant: d.variant || '', note: d.note || '', icon: d.icon, color: d.color, abs: d.abs, ex: d.ex.map(x => ({ id: x.id, sets: x.sets })) });
+      FX.play('plip'); UI.toast('Plan gespeichert'); closeFn(); route();
+    };
+    const del = $('[data-del]', b); if (del) del.onclick = async () => {
+      if (S().plans.length <= 1) { UI.toast('Mindestens ein Plan muss bleiben'); return; }
+      const ok = await UI.dialog('Plan löschen?', `„${esc(d.name)}“ wird gelöscht. Deine bisherigen Einheiten bleiben im Verlauf.`, [{ l: 'Abbrechen', v: false }, { l: 'Löschen', v: true, danger: true }]);
+      if (ok) { Store.deletePlan(d.id); closeFn(); route(); UI.toast('Plan gelöscht'); }
+    };
+    const dup = $('[data-dup]', b); if (dup) dup.onclick = () => { const c = { ...JSON.parse(JSON.stringify(d)), id: 'p' + Date.now().toString(36), name: (d.name + ' Kopie').slice(0, 28), isNew: true }; closeFn(); setTimeout(() => planEditor(null, c), 280); };
+  }
+  function redraw(b) { const y = b.parentElement.scrollTop; b.innerHTML = html(); wire(b); b.parentElement.scrollTop = y; }
+  closeFn = UI.sheet(id ? 'Plan bearbeiten' : 'Neuer Plan', `<div id="pe"></div>`, { mount: (b, close) => { closeFn = close; const h = $('#pe', b); h.innerHTML = html(); wire(h); } });
 }
 
 async function startWorkout(wid) {
   const st = S();
   if (st.run) {
-    const v = await UI.dialog('Training läuft noch', `Du hast ${DATA.WORKOUTS[st.run.wid].name} noch offen. Fortsetzen oder neu starten?`, [{ l: 'Neu starten', v: 'new', danger: true }, { l: 'Fortsetzen', v: 'resume', primary: true }]);
+    const v = await UI.dialog('Training läuft noch', `Du hast ${esc(Store.planName(st.run))} noch offen. Fortsetzen oder neu starten?`, [{ l: 'Neu starten', v: 'new', danger: true }, { l: 'Fortsetzen', v: 'resume', primary: true }]);
     if (v === 'resume') return Player.open();
     if (v !== 'new') return;
   }
-  const w = DATA.WORKOUTS[wid];
+  const w = Store.plan(wid);
   st.run = {
-    wid, start: Date.now(), idx: 0, phase: 'ex',
-    ex: w.ex.map(id => {
-      const e = DATA.EX[id], sg = Store.suggestion(id), cw = Store.curWeight(id);
+    wid, pname: w.name + (w.variant ? ' ' + w.variant : ''), start: Date.now(), idx: 0, phase: w.ex.length ? 'ex' : 'abs',
+    ex: w.ex.filter(x => DATA.EX[x.id]).map(x => {
+      const id = x.id, e = DATA.EX[id], sg = Store.suggestion(id), cw = Store.curWeight(id);
       const last = Store.exHistory(id).slice(-1)[0];
-      const w0 = sg ? sg.to : cw;
-      return { id, sub: null, label: id === 'band' ? (st.bandLabel || '') : '', perSide: !!e.perSide, skipped: false, sugg: sg, sets: Array.from({ length: e.sets }, (_, i) => ({ w: e.free ? null : (w0 ?? null), r: sg ? 8 : ((last && last.e.sets[i] && last.e.sets[i].r) || e.reps), done: false, side: 0 })) };
+      const w0 = sg ? sg.to : cw, noW = e.free || e.bw || e.time;
+      return { id, sub: null, label: id === 'band' ? (st.bandLabel || '') : '', perSide: !!e.perSide, skipped: false, sugg: sg, sets: Array.from({ length: x.sets }, (_, i) => ({ w: noW ? null : (w0 ?? null), r: e.time ? e.time : sg ? 8 : ((last && last.e.sets[i] && last.e.sets[i].r) || e.reps), done: false, side: 0 })) };
     }),
-    abs: w.abs ? { on: true, i: 0, left: 30, state: 'idle', clean: true, done: 0, total: DATA.ABS.length, endAt: 0 } : { on: false, i: 0, left: 30, state: 'idle', clean: true, done: 0, total: DATA.ABS.length, endAt: 0 },
-    feel: null, note: '', restEnd: 0, restTotal: 0
+    abs: { on: !!w.abs, i: 0, left: 30, state: 'idle', clean: true, done: 0, total: DATA.ABS.length, endAt: 0 },
+    feel: null, note: '', restEnd: 0, restTotal: 0, hold: null
   };
   Store.save();
   Player.open();
@@ -2696,10 +3419,16 @@ const Player = (() => {
     if (el) { const e = el; el = null; gsap.to(e, { y: 30, opacity: 0, duration: .25, ease: 'power2.in', onComplete: () => e.remove() }); }
     document.body.style.overflow = '';
   }
+  function waterCount(r) { return r.ex.filter(e => !e.skipped && e.sets.filter(s => s.done).length >= Math.min(2, e.sets.length)).length + (r.abs.on && r.abs.done >= r.abs.total ? 1 : 0); }
+  function waterLine(r) {
+    const n = waterCount(r), today = Store.wateredToday();
+    if (today) return `<div class="wline">${ic('drop', 'sm')} Heute schon gegossen. Diese Einheit zählt für deinen Verlauf.</div>`;
+    return `<div class="wline ${n >= 3 ? 'ok' : ''}">${[0, 1, 2].map(i => `<span class="wd ${i < n ? 'on' : ''}">${ic('drop', 'sm')}</span>`).join('')}<span>${n >= 3 ? 'Genug für Wasser, alles Weitere ist Bonus' : `Noch ${3 - n} ${3 - n === 1 ? 'Übung' : 'Übungen'} bis zum Gießen`}</span></div>`;
+  }
   function head(title) {
     const r = run(), n = steps(), cur = r.phase === 'finish' ? n : r.phase === 'abs' ? r.ex.length : r.idx;
     return `<div class="pl-top"><button class="iconbtn" data-x aria-label="Training verlassen">${ic('x')}</button><div class="ttl">${title}</div><div class="time num" id="plTime">${fdur((Date.now() - r.start) / 1000)}</div></div>
-      <div class="pl-prog">${Array.from({ length: n }, (_, i) => `<i class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"></i>`).join('')}</div>`;
+      <div class="pl-prog">${Array.from({ length: n }, (_, i) => `<i class="${i < cur ? 'done' : i === cur ? 'cur' : ''}"></i>`).join('')}</div>${waterLine(r)}`;
   }
   function render() {
     const r = run(); if (!r || !el) return;
@@ -2720,16 +3449,16 @@ const Player = (() => {
     const curSet = e.sets.findIndex(s => !s.done);
     const next = r.ex[r.idx + 1];
     const nextLabel = next ? exTitle(next) : r.abs.on ? 'Abs Zirkel' : 'Abschluss';
-    const unit = X.free ? '' : 'kg';
-    el.innerHTML = head(DATA.WORKOUTS[r.wid].name + (DATA.WORKOUTS[r.wid].variant ? ' ' + DATA.WORKOUTS[r.wid].variant : '')) + `
+    const unit = X.free ? '' : 'kg', noW = X.free || X.bw || X.time;
+    el.innerHTML = head(esc(Store.planName(r))) + `
       <div class="pl-body">
-        <div class="exhead"><svg class="fig" id="plFig"></svg><div><h2>${exTitle(e)}</h2><div class="target">${X.sets} × ${X.reps}${e.perSide ? ' je Seite' : ''}${X.weight != null && !e.sub ? ' · Plan ' + kg(X.weight) : ''}</div><div class="exnote">${X.key && !e.sub ? '<span class="tag peach">Wichtigste Übung</span>' : ''}<span class="tag mint">${X.cue}</span></div></div></div>
+        <div class="exhead"><svg class="fig" id="plFig"></svg><div><h2>${exTitle(e)}</h2><div class="target">${e.sets.length} × ${exLabel(e.id)}${X.weight != null && !e.sub && !noW ? ' · Plan ' + kg(X.weight) : ''}</div><div class="exnote">${X.key && !e.sub ? '<span class="tag peach">Wichtigste Übung</span>' : ''}<span class="tag mint">${X.cue}</span></div></div></div>
         ${e.sugg && !e.sub ? `<div class="sugg">${ic('up')} <span>Letztes Mal 12 in allen Sätzen. Vorschlag: ${kg(e.sugg.to)} statt ${kg(e.sugg.from)}.</span></div>` : ''}
         ${e.id === 'band' ? `<input type="text" id="bandLabel" placeholder="Welche Bandübung? Zum Beispiel Monster Walks" value="${esc(e.label)}" style="margin-bottom:10px" aria-label="Name der Bandübung">` : ''}
-        <div class="sethead"><span>Satz</span><span>${X.free ? '' : 'Gewicht (kg)'}</span><span>Wiederholungen</span><span></span></div>
+        <div class="sethead"><span>Satz</span><span>${noW ? (X.time ? 'Timer' : '') : 'Gewicht (kg)'}</span><span>${X.time ? 'Sekunden' : 'Wiederholungen'}</span><span></span></div>
         ${e.sets.map((s, i) => `<div class="setrow ${s.done ? 'done' : i === curSet ? 'cur' : ''}" data-i="${i}">
             <div class="n">${i + 1}</div>
-            ${X.free ? `<div class="small muted" style="font-weight:700;text-align:center">Band</div>` : `<div class="step"><button data-w="-1" aria-label="Gewicht weniger">${ic('minus', 'sm')}</button><input inputmode="decimal" data-wi value="${s.w ?? ''}" placeholder="kg" aria-label="Gewicht Satz ${i + 1}"><button data-w="1" aria-label="Gewicht mehr">${ic('plus', 'sm')}</button></div>`}
+            ${noW ? (X.time ? `<div style="text-align:center"><button class="btn sm soft" data-hold aria-label="Timer für Satz ${i + 1} starten" ${s.done ? 'disabled' : ''}>${ic('timer', 'sm')} Start</button></div>` : `<div class="small muted" style="font-weight:700;text-align:center">${X.free ? 'Band' : 'Körper'}</div>`) : `<div class="step"><button data-w="-1" aria-label="Gewicht weniger">${ic('minus', 'sm')}</button><input inputmode="decimal" data-wi value="${s.w ?? ''}" placeholder="kg" aria-label="Gewicht Satz ${i + 1}"><button data-w="1" aria-label="Gewicht mehr">${ic('plus', 'sm')}</button></div>`}
             <div class="step"><button data-r="-1" aria-label="Wiederholungen weniger">${ic('minus', 'sm')}</button><input inputmode="numeric" data-ri value="${s.r ?? ''}" aria-label="Wiederholungen Satz ${i + 1}"><button data-r="1" aria-label="Wiederholungen mehr">${ic('plus', 'sm')}</button></div>
             <button class="ok" data-ok aria-label="Satz ${i + 1} erledigt">${ic('check')}</button>
             ${e.perSide ? `<div></div><div class="sides"><span class="${s.side >= 1 || s.done ? 'sd-ok' : i === curSet ? 'sd-on' : ''}">Links</span><span class="${s.done ? 'sd-ok' : s.side === 1 && i === curSet ? 'sd-on' : ''}">Rechts</span></div>` : ''}
@@ -2747,6 +3476,7 @@ const Player = (() => {
       const wi = row.querySelector('[data-wi]'); if (wi) wi.onchange = () => { const v = parseFloat(String(wi.value).replace(',', '.')); s.w = isNaN(v) ? null : v; Store.save(); };
       const ri = row.querySelector('[data-ri]'); ri.onchange = () => { const v = parseInt(ri.value); s.r = isNaN(v) ? null : v; Store.save(); };
       row.querySelector('[data-ok]').onclick = (ev) => completeSet(i, ev.currentTarget);
+      const hb = row.querySelector('[data-hold]'); if (hb) hb.onclick = () => { if (s.done) return; r.hold = { i, idx: r.idx }; r.restKind = 'hold'; r.restTotal = +s.r || X.time; r.restEnd = Date.now() + r.restTotal * 1000; Store.save(); FX.play('go'); hideRest(true); showRest(); };
     });
     const bl = $('#bandLabel', el); if (bl) bl.oninput = () => { e.label = bl.value; S().bandLabel = bl.value; Store.save(); };
     $('[data-next]', el).onclick = nextEx;
@@ -2762,7 +3492,7 @@ const Player = (() => {
       if (completeSet._undo === r.idx + ':' + i && Date.now() - completeSet._t < 2500) { s.done = false; s.side = 0; r.restEnd = 0; completeSet._undo = null; Store.save(); hideRest(true); render(); UI.toast('Satz zurückgesetzt'); return; }
       completeSet._undo = r.idx + ':' + i; completeSet._t = Date.now(); UI.toast('Nochmal tippen, um den Satz zurückzusetzen'); return;
     }
-    if (!X.free && !e.sub && (s.w == null || s.w === '')) { UI.toast('Trag zuerst das Gewicht ein'); $$('.setrow', el)[i].querySelector('[data-wi]').focus(); return; }
+    if (!X.free && !X.bw && !X.time && !e.sub && (s.w == null || s.w === '')) { UI.toast('Trag zuerst das Gewicht ein'); $$('.setrow', el)[i].querySelector('[data-wi]').focus(); return; }
     if (e.perSide && s.side === 0) {
       s.side = 1; Store.save(); FX.play('tap'); FX.buzz(10);
       UI.toast('Links geschafft. Jetzt rechts.');
@@ -2770,7 +3500,7 @@ const Player = (() => {
     }
     s.done = true; Store.save();
     FX.play('plip'); FX.buzz(15);
-    const rc = btn.getBoundingClientRect(); FX.sparks(rc.left + rc.width / 2, rc.top + rc.height / 2, 7, '#9CCBB2');
+    const rc = (btn && btn.isConnected ? btn : el).getBoundingClientRect(); FX.sparks(rc.left + rc.width / 2, rc.top + rc.height / 2, 7, '#9CCBB2');
     // Bestwert live erkennen
     if (!e.sub && s.w && s.r >= 8) {
       const b = Store.best(e.id);
@@ -2778,7 +3508,7 @@ const Player = (() => {
     }
     const allDone = e.sets.every(x => x.done);
     if (allDone && !e.sub && Store.readyToIncrease(e.id, e.sets.map(x => ({ w: +x.w, r: +x.r })))) setTimeout(() => UI.toast('Alle Sätze mit 12. Nächstes Mal schlägt Bloom mehr Gewicht vor.'), 600);
-    if (!allDone) { r.restTotal = X.rest; r.restEnd = Date.now() + X.rest * 1000; Store.save(); }
+    if (!allDone) { r.restKind = 'rest'; r.restTotal = X.rest; r.restEnd = Date.now() + X.rest * 1000; Store.save(); }
     render();
     if (allDone) gsap.fromTo($('[data-next]', el), { scale: .96 }, { scale: 1, duration: .5, ease: 'elastic.out(1,.4)' });
   }
@@ -2806,7 +3536,7 @@ const Player = (() => {
     if (!restEl) {
       restEl = document.createElement('div'); restEl.className = 'rest';
       restEl.innerHTML = `<div class="rest-in"><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#EEDFE6" stroke-width="8"/><circle class="rp" cx="50" cy="50" r="44" fill="none" stroke="#78AFD6" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><div class="rt num" id="restT"></div></div>
-        <div class="grow"><div style="font-weight:800">Pause</div><div class="small muted" id="restNext">Atme durch, gleich geht es weiter.</div><div class="row" style="margin-top:10px"><button class="btn sm soft" data-p15>+15 s</button><button class="btn sm" data-pskip>Weiter</button></div></div></div>`;
+        <div class="grow"><div style="font-weight:800" id="restTitle">${r.restKind === 'hold' ? 'Halten' : 'Pause'}</div><div class="small muted" id="restNext">${r.restKind === 'hold' ? 'Ruhig weiteratmen, du schaffst das.' : 'Atme durch, gleich geht es weiter.'}</div><div class="row" style="margin-top:10px"><button class="btn sm soft" data-p15>+15 s</button><button class="btn sm" data-pskip>Weiter</button></div></div></div>`;
       document.body.appendChild(restEl);
       gsap.fromTo(restEl.firstElementChild, { y: '100%' }, { y: 0, duration: .4, ease: 'expo.out' });
       restEl.querySelector('[data-p15]').onclick = () => { r.restEnd += 15000; r.restTotal += 15; Store.save(); tick(); };
@@ -2825,6 +3555,7 @@ const Player = (() => {
       const left = Math.max(0, (r.restEnd - Date.now()) / 1000);
       $('#restT').textContent = fdur(left);
       restEl.querySelector('.rp').setAttribute('stroke-dashoffset', (100 - left / Math.max(1, r.restTotal) * 100).toFixed(2));
+      if (left <= 0 && !restEl._ended && r.restKind === 'hold' && r.hold) { const h = r.hold; r.hold = null; r.restKind = 'rest'; r.restEnd = 0; Store.save(); FX.play('switch'); FX.buzz([60, 60, 60]); hideRest(true); if (r.phase === 'ex' && r.idx === h.idx) completeSet(h.i, null); return; }
       if (left <= 0 && !restEl._ended) { const me = restEl; me._ended = true; r.restEnd = 0; Store.save(); FX.play('bell'); FX.buzz([60, 60, 60]); $('#restNext').textContent = 'Los geht es mit dem nächsten Satz.'; setTimeout(() => { if (restEl === me) hideRest(); }, 1200); }
       else if (left <= 3.2 && Math.ceil(left) !== tick._l) { tick._l = Math.ceil(left); FX.play('tick'); }
     } else if (r.phase === 'ex' && r.restEnd > Date.now()) showRest();
@@ -2881,13 +3612,13 @@ const Player = (() => {
     const left = (a.endAt - Date.now()) / 1000;
     if (left > 0 && left <= 3.05 && Math.ceil(left) !== absTick._l) { absTick._l = Math.ceil(left); FX.play('tick'); }
     if (left <= 0) {
-      if (a.state === 'count') { a.state = 'run'; a.left = 30; a.endAt += 30000; FX.play('go'); FX.buzz(30); Store.save(); render(); return; }
+      if (a.state === 'count') { a.state = 'run'; a.left = 30; a.endAt += 30000; FX.play('switch'); FX.buzz(30); Store.save(); render(); return; }
       while (a.endAt <= Date.now()) {
         a.done = a.i + 1;
         if (a.i >= DATA.ABS.length - 1) { a.state = 'complete'; r.phase = 'finish'; FX.play('chime'); FX.buzz([40, 40, 80]); Store.save(); render(); return; }
         a.i++; a.endAt += 30000;
       }
-      a.left = 30; FX.play('go'); FX.buzz(25); Store.save(); render();
+      a.left = 30; FX.play('switch'); FX.buzz(25); Store.save(); render();
       if (!FX.reduced()) gsap.fromTo('#absName', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out' });
       return;
     }
@@ -2904,7 +3635,7 @@ const Player = (() => {
     const prs = computePRs(r);
     const absTxt = r.abs.on ? (r.abs.done >= r.abs.total ? (r.abs.clean ? 'komplett ohne Pause' : 'komplett') : `${r.abs.done} von 9`) : null;
     el.innerHTML = head('Geschafft') + `<div class="pl-body">
-      <h1 style="margin:8px 2px 4px">Stark gemacht!</h1><p class="muted" style="margin:0 2px 14px">Noch kurz eintragen, dann gießt du deine Pflanze.</p>
+      <h1 style="margin:8px 2px 4px">Stark gemacht!</h1><p class="muted" style="margin:0 2px 14px">${willWater(r) ? 'Noch kurz eintragen, dann gießt du deine Pflanze.' : Store.wateredToday() ? 'Heute hast du schon gegossen. Die Einheit wird trotzdem gespeichert.' : `Für Wasser fehlen noch ${3 - waterCount(r)} ${3 - waterCount(r) === 1 ? 'Übung' : 'Übungen'} (je mindestens 2 Sätze). Du kannst zurück und weitermachen.`}</p>
       <div class="stats"><div class="stat"><b>${fdur(sm.dur)}</b><span>Dauer</span></div><div class="stat"><b>${sm.sets}</b><span>Sätze</span></div><div class="stat"><b>${nf(sm.vol)} kg</b><span>Volumen</span></div><div class="stat"><b>${prs.length}</b><span>Bestwerte</span></div></div>
       ${absTxt ? `<div class="card peach" style="margin-top:10px"><div class="row">${ic('sun')}<span><b>Abs Zirkel:</b> ${absTxt}</span></div></div>` : ''}
       ${!r.abs.on ? `<button class="btn ghost block" style="margin-top:10px" data-addabs>${ic('sun', 'sm')} Optional: Abs Zirkel anhängen</button>` : ''}
@@ -2914,14 +3645,15 @@ const Player = (() => {
       <textarea rows="3" id="note" placeholder="Wie lief es? Was nimmst du dir fürs nächste Mal vor?" aria-label="Notiz">${esc(r.note)}</textarea>
       ${prs.length ? `<div class="card lav" style="margin-top:12px"><h3>Neue Bestwerte</h3>${prs.map(p => `<p class="small">${esc(Store.exName(p.id))}: ${kg(p.w)} × ${p.r}</p>`).join('')}</div>` : ''}
     </div>
-    <div class="pl-foot"><button class="btn white" data-back aria-label="Zurück">${ic('chevL', 'sm')}</button><button class="btn grow" data-save>${ic('drop', 'sm')} Pflanze gießen</button></div>`;
+    <div class="pl-foot"><button class="btn white" data-back aria-label="Zurück">${ic('chevL', 'sm')}</button><button class="btn grow" data-save>${willWater(r) ? ic('drop', 'sm') + ' Pflanze gießen' : ic('check', 'sm') + ' Speichern'}</button></div>`;
     $$('[data-feel]', el).forEach(b => b.onclick = () => { r.feel = r.feel === b.dataset.feel ? null : b.dataset.feel; Store.save(); $$('[data-feel]', el).forEach(x => { x.classList.toggle('on', x.dataset.feel === r.feel); x.setAttribute('aria-pressed', x.dataset.feel === r.feel); }); FX.play('tap'); });
     $('#note', el).oninput = e => { r.note = e.target.value; Store.save(); };
     $('[data-save]', el).onclick = save;
-    $('[data-back]', el).onclick = () => { if (r.abs.on) { r.phase = 'abs'; } else { r.phase = 'ex'; r.idx = r.ex.length - 1; } Store.save(); render(); };
+    $('[data-back]', el).onclick = () => { if (r.abs.on || !r.ex.length) { r.abs.on = true; r.phase = 'abs'; } else { r.phase = 'ex'; r.idx = r.ex.length - 1; } Store.save(); render(); };
     const aa = $('[data-addabs]', el); if (aa) aa.onclick = () => { r.abs.on = true; r.abs.state = 'idle'; r.abs.i = 0; r.abs.done = 0; r.abs.clean = true; r.phase = 'abs'; Store.save(); render(); };
     if (!FX.reduced()) { const rc = el.querySelector('h1').getBoundingClientRect(); FX.petals(rc.left + 80, rc.top + 10, 18); }
   }
+  function willWater(r) { return waterCount(r) >= 3 && !Store.wateredToday(); }
   function computePRs(r) {
     const out = [];
     r.ex.forEach(e => {
@@ -2941,22 +3673,24 @@ const Player = (() => {
     const fromPts = Store.plantPoints(pl), fromG = Store.plantStage(pl).g, wilt = Store.wiltNow();
     const prs = computePRs(r);
     const sess = {
-      id: 's' + Date.now().toString(36), start: r.start, end: Date.now(), wid: r.wid,
+      id: 's' + Date.now().toString(36), start: r.start, end: Date.now(), wid: r.wid, pname: r.pname, water: willWater(r), done: waterCount(r),
       ex: r.ex.map(e => ({ id: e.id, name: e.sub || (e.id === 'band' && e.label) || Store.exName(e.id), sub: e.sub || null, perSide: e.perSide, skipped: e.skipped || !e.sets.some(s => s.done), sets: e.sets.filter(s => s.done).map(s => ({ w: s.w == null || s.w === '' ? null : +s.w, r: +s.r || 0 })) })),
       abs: r.abs.on ? { done: r.abs.done, total: r.abs.total, clean: r.abs.clean && r.abs.done >= r.abs.total } : null,
       feel: r.feel, note: (r.note || '').trim(), prs: prs.map(p => p.id)
     };
     // aktuelles Arbeitsgewicht merken
     r.ex.forEach(e => { if (e.sub) return; const ws = e.sets.filter(s => s.done && s.w != null && s.w !== ''); if (ws.length) st.cur[e.id] = +ws[ws.length - 1].w; });
+    const watered = sess.water, why = Store.wateredToday() ? 'today' : 'few';
     st.sessions.push(sess);
-    if (wilt >= .25) st.revived = (st.revived || 0) + 1;
+    if (watered && wilt >= .25) st.revived = (st.revived || 0) + 1;
     const wi = Store.weekInfo();
     const toPts = Store.plantPoints(pl);
-    st.pendingWater = { fromG, toG: Store.plantStage(pl).g, fromPts, toPts, wilt, weekCount: wi.count, fert: wi.count === 4, goalReached: wi.count === 3 };
+    st.pendingWater = watered ? { fromG, toG: Store.plantStage(pl).g, fromPts, toPts, wilt, weekCount: wi.count, fert: wi.count === 4, goalReached: wi.count === 3 } : null;
     st.run = null;
     Store.save(true);
     close();
     go('garten');
+    if (!watered) setTimeout(() => UI.dialog('Einheit gespeichert', why === 'today' ? 'Deine Pflanze wurde heute schon gegossen. Einmal am Tag reicht ihr, morgen gibt es wieder Wasser.' : 'Für Wasser braucht deine Pflanze mindestens 3 geschaffte Übungen mit je 2 Sätzen. Die Einheit steht trotzdem in deinem Verlauf.'), 500);
   }
   return { open, close };
 })();
@@ -2994,7 +3728,7 @@ function renderProgress() {
   const el = $('#s-verlauf'), st = Store.stats(), list = Store.sessions(), streak = Store.streaks();
   // Heatmap 20 Wochen
   const weeks = 20, start = Store.weekStart(Date.now()); start.setDate(start.getDate() - (weeks - 1) * 7);
-  const byDay = {}; list.forEach(s => byDay[Store.dkey(s.end)] = s.wid);
+  const byDay = {}; list.filter(Store.counts).forEach(s => byDay[Store.dkey(s.end)] = 'c-' + (Store.plan(s.wid).color || 'lav'));
   const today = Store.dkey(Date.now()); let cells = '';
   for (let w = 0; w < weeks; w++) for (let d = 0; d < 7; d++) {
     const x = new Date(start); x.setDate(x.getDate() + w * 7 + d); const k = Store.dkey(x);
@@ -3009,7 +3743,7 @@ function renderProgress() {
   const mPR = mList.reduce((a, s) => a + (s.prs || []).length, 0);
   const dv = vol(wi.list) - vol(lw.list);
   // Diagramm
-  const weighted = Object.values(DATA.EX).filter(e => !e.time && !e.free);
+  const weighted = Object.values(DATA.EX).filter(e => !e.time && !e.free && !e.bw && Store.exHistory(e.id).length || e.id === progEx);
   const hist = Store.exHistory(progEx);
   let bestSoFar = 0;
   const pts = hist.map(({ s, e }) => {
@@ -3035,7 +3769,7 @@ function renderProgress() {
       ${pts.length ? `<div class="chartfig chart" id="exFig" style="min-height:210px"><svg></svg></div><p class="small muted">Linie: schwerstes Gewicht pro Einheit. Balken: Volumen. Orange Punkte sind Bestwerte.</p>` : `<div class="empty">${ic('chart', 'lg')}<p style="margin-top:6px">Noch keine Einträge für ${esc(Store.exName(progEx))}. Nach dem ersten Training siehst du hier deine Kurve.</p></div>`}</div>
     <h3 style="margin:18px 2px 10px">Herbarium</h3><div class="herb">${herb}</div>
     <h3 style="margin:18px 2px 10px">Alle Einheiten</h3>
-    ${list.length ? `<div class="list">${list.slice().reverse().slice(0, showAll ? 9999 : 20).map(s => { const d = new Date(s.end); return `<button class="listrow sess" data-sess="${s.id}"><div class="dt"><b>${d.getDate()}</b><span>${d.toLocaleDateString('de-DE', { month: 'short' })}</span></div><div class="grow"><div class="t">${DATA.WORKOUTS[s.wid].name}${DATA.WORKOUTS[s.wid].variant ? ' ' + DATA.WORKOUTS[s.wid].variant : ''}</div><div class="s">${fmin((s.end - s.start) / 1000)} · ${nf(Store.sessVol(s))} kg${s.feel ? ' · ' + s.feel : ''}${(s.prs || []).length ? ' · ' + s.prs.length + ' Bestwert' + (s.prs.length > 1 ? 'e' : '') : ''}</div></div>${ic('chevR', 'sm')}</button>`; }).join('')}</div>${list.length > 20 && !showAll ? `<button class="btn ghost block" style="margin-top:10px" id="showAll">Alle ${list.length} Einheiten zeigen</button>` : ''}` :
+    ${list.length ? `<div class="list">${list.slice().reverse().slice(0, showAll ? 9999 : 20).map(s => { const d = new Date(s.end); return `<button class="listrow sess" data-sess="${s.id}"><div class="dt"><b>${d.getDate()}</b><span>${d.toLocaleDateString('de-DE', { month: 'short' })}</span></div><div class="grow"><div class="t">${esc(Store.planName(s))}${s.water === false ? ' <span class="tag">ohne Wasser</span>' : ''}</div><div class="s">${fmin((s.end - s.start) / 1000)} · ${nf(Store.sessVol(s))} kg${s.feel ? ' · ' + s.feel : ''}${(s.prs || []).length ? ' · ' + s.prs.length + ' Bestwert' + (s.prs.length > 1 ? 'e' : '') : ''}</div></div>${ic('chevR', 'sm')}</button>`; }).join('')}</div>${list.length > 20 && !showAll ? `<button class="btn ghost block" style="margin-top:10px" id="showAll">Alle ${list.length} Einheiten zeigen</button>` : ''}` :
       `<div class="empty card"><svg class="ill" viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="40" ry="6" fill="#F1E8EE"/><path d="M40 60h40l-5 26H45z" fill="#F2B8A0"/><path d="M60 60c0-14 6-22 18-24-1 12-8 20-18 20" fill="#9CCBB2"/></svg><p>Noch keine Einheit. Deine erste wartet schon.</p><button class="btn sm" style="margin-top:12px" onclick="go('training')">Zum Training</button></div>`}`;
   $$('[data-pe]', el).forEach(b => b.onclick = () => { progEx = b.dataset.pe; renderProgress(); });
   $('#showAll', el) && ($('#showAll', el).onclick = () => { showAll = true; renderProgress(); });
@@ -3044,8 +3778,7 @@ function renderProgress() {
 }
 function sessionSheet(id) {
   const s = S().sessions.find(x => x.id === id); if (!s) return;
-  const w = DATA.WORKOUTS[s.wid];
-  UI.sheet(w.name + (w.variant ? ' ' + w.variant : ''), `<p class="muted">${fdate(s.end, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${new Date(s.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</p>
+  UI.sheet(esc(Store.planName(s)), `<p class="muted">${fdate(s.end, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${new Date(s.start).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</p>
     <div class="stats" style="margin:12px 0"><div class="stat"><b>${fdur((s.end - s.start) / 1000)}</b><span>Dauer</span></div><div class="stat"><b>${nf(Store.sessVol(s))} kg</b><span>Volumen</span></div></div>
     ${s.feel ? `<p><span class="tag">${s.feel}</span></p>` : ''}${s.note ? `<div class="card soft" style="margin:10px 0"><p>${esc(s.note)}</p></div>` : ''}
     <div class="list">${s.ex.map(e => `<div class="listrow"><div class="grow"><div class="t">${esc(e.name)}${(s.prs || []).includes(e.id) && !e.sub ? ' <span class="tag peach">Bestwert</span>' : ''}</div><div class="s">${e.skipped ? 'übersprungen' : e.sets.map(x => (x.w ? nf(x.w, 2) + ' kg × ' : '') + x.r).join(' · ')}${e.perSide && !e.skipped ? ' je Seite' : ''}</div></div></div>`).join('')}
@@ -3104,10 +3837,7 @@ function renderMore() {
   $$('[data-m]', el).forEach(b => b.onclick = () => act[b.dataset.m]());
 }
 function libSheet() {
-  const grp = (g, t) => `<h3 style="margin:14px 2px 10px">${t}</h3><div class="exgrid">${Object.values(DATA.EX).filter(e => e.group === g).map(e => `<button class="extile" data-ex="${e.id}"><svg class="fig" data-fig="${e.id}"></svg><div class="t">${esc(Store.exName(e.id))}</div><div class="s">${S().guides[e.id] ? 'gelesen' : 'neu'}</div></button>`).join('')}</div>`;
-  UI.sheet('Übungsbibliothek', `<p class="muted small">${Object.keys(S().guides).length} von ${Object.keys(DATA.EX).length} Anleitungen gelesen</p>${grp('legs', 'Beine & Po')}${grp('abs', 'Abs Zirkel')}${grp('upper', 'Arme & Rücken')}`, {
-    mount: b => { $$('svg[data-fig]', b).forEach((s, i) => Figure.mount(s, s.dataset.fig, { off: i * .41 })); $$('[data-ex]', b).forEach(x => x.onclick = () => exerciseSheet(x.dataset.ex)); }
-  });
+  UI.sheet('Übungsbibliothek', `<p class="muted small" style="margin-bottom:10px">${Object.keys(S().guides).length} von ${Object.keys(DATA.EX).length} Anleitungen gelesen</p><div id="libS"></div>`, { mount: b => exBrowser($('#libS', b), { mode: 'browse' }) });
 }
 function exerciseSheet(id) {
   const e = DATA.EX[id], st = S();
@@ -3116,7 +3846,7 @@ function exerciseSheet(id) {
   UI.sheet(esc(Store.exName(id)), `<div class="guide">
     ${e.sub ? `<p class="muted" style="margin-bottom:8px">${e.sub}</p>` : ''}${e.worm ? `<p class="muted small" style="margin-bottom:8px">Im Plan stand „Worm“. Vorläufig als Dead Bug eingetragen, du kannst die Übung unten umbenennen.</p>` : ''}
     <svg class="bigfig" id="exBig"></svg>
-    <div class="row wrap" style="margin:12px 0">${e.time ? `<span class="tag peach">${e.time} s im Zirkel</span>` : `<span class="tag">${e.sets} × ${e.reps}${e.perSide ? ' je Seite' : ''}</span>`}${cw ? `<span class="tag mint">aktuell ${kg(cw)}</span>` : ''}${b.w ? `<span class="tag peach">Bestwert ${kg(b.w)} × ${b.r}</span>` : ''}${e.equip ? `<span class="tag sky">${e.equip}</span>` : ''}</div>
+    <div class="row wrap" style="margin:12px 0">${DATA.ABS.includes(id) ? `<span class="tag peach">${e.time} s im Zirkel</span>` : `<span class="tag">${e.sets} × ${exLabel(id)}</span>`}${cw ? `<span class="tag mint">aktuell ${kg(cw)}</span>` : ''}${b.w ? `<span class="tag peach">Bestwert ${kg(b.w)} × ${b.r}</span>` : ''}${e.equip ? `<span class="tag sky">${e.equip}</span>` : ''}</div>
     ${sg ? `<div class="sugg">${ic('up')} Nächstes Mal ${kg(sg.to)} probieren.</div>` : ''}
     <h3>So geht's</h3><ol>${e.steps.map(s => `<li>${s}</li>`).join('')}</ol>
     <h3 style="margin-top:14px">Atmung</h3><p>${e.breath}</p>
